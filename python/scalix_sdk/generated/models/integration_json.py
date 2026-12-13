@@ -29,6 +29,7 @@ class IntegrationJson:
         created_at (str):
         updated_at (str):
         service_id (None | str | Unset):
+        function_id (None | str | Unset):
     """
 
     id: str
@@ -44,6 +45,7 @@ class IntegrationJson:
     created_at: str
     updated_at: str
     service_id: None | str | Unset = UNSET
+    function_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -77,6 +79,12 @@ class IntegrationJson:
         else:
             service_id = self.service_id
 
+        function_id: None | str | Unset
+        if isinstance(self.function_id, Unset):
+            function_id = UNSET
+        else:
+            function_id = self.function_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -97,6 +105,8 @@ class IntegrationJson:
         )
         if service_id is not UNSET:
             field_dict["service_id"] = service_id
+        if function_id is not UNSET:
+            field_dict["function_id"] = function_id
 
         return field_dict
 
@@ -136,6 +146,15 @@ class IntegrationJson:
 
         service_id = _parse_service_id(d.pop("service_id", UNSET))
 
+        def _parse_function_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        function_id = _parse_function_id(d.pop("function_id", UNSET))
+
         integration_json = cls(
             id=id,
             project_id=project_id,
@@ -150,6 +169,7 @@ class IntegrationJson:
             created_at=created_at,
             updated_at=updated_at,
             service_id=service_id,
+            function_id=function_id,
         )
 
         integration_json.additional_properties = d

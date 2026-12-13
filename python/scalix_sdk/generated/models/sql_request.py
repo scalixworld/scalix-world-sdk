@@ -23,10 +23,15 @@ class SqlRequest:
         query (str): The SQL statement, with `$1`, `$2`, … placeholders for params. Example: SELECT * FROM users WHERE
             id = $1.
         params (None | SqlRequestParamsType0 | Unset): Positional bind parameters for the placeholders, in order.
+        timeline_id (None | str | Unset): Branch timeline to run the query against, as returned by
+            `scalix_db_branch_create` (optionally in its `db_<timeline>` connection-string
+            form). Omit for the project's primary. A timeline that is not a branch of
+            this project is rejected — it never falls back to the primary (F17).
     """
 
     query: str
     params: None | SqlRequestParamsType0 | Unset = UNSET
+    timeline_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,6 +47,12 @@ class SqlRequest:
         else:
             params = self.params
 
+        timeline_id: None | str | Unset
+        if isinstance(self.timeline_id, Unset):
+            timeline_id = UNSET
+        else:
+            timeline_id = self.timeline_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -51,6 +62,8 @@ class SqlRequest:
         )
         if params is not UNSET:
             field_dict["params"] = params
+        if timeline_id is not UNSET:
+            field_dict["timeline_id"] = timeline_id
 
         return field_dict
 
@@ -78,9 +91,19 @@ class SqlRequest:
 
         params = _parse_params(d.pop("params", UNSET))
 
+        def _parse_timeline_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        timeline_id = _parse_timeline_id(d.pop("timeline_id", UNSET))
+
         sql_request = cls(
             query=query,
             params=params,
+            timeline_id=timeline_id,
         )
 
         sql_request.additional_properties = d

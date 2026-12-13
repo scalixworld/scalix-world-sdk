@@ -22,6 +22,10 @@ class CreateIntegrationBody:
         auto_build (bool | None | Unset):
         auto_deploy (bool | None | Unset):
         service_id (None | str | Unset):
+        function_id (None | str | Unset): Function deploy target: every later build PUTs the fresh image onto
+            this function (drains its warm pool + re-warms the new revision).
+            Mutually exclusive with `service_id` — one repo deploys one thing, and
+            the tenant chooses which.
         preview_enabled (bool | None | Unset):
         preview_ttl_hours (int | None | Unset):
     """
@@ -32,6 +36,7 @@ class CreateIntegrationBody:
     auto_build: bool | None | Unset = UNSET
     auto_deploy: bool | None | Unset = UNSET
     service_id: None | str | Unset = UNSET
+    function_id: None | str | Unset = UNSET
     preview_enabled: bool | None | Unset = UNSET
     preview_ttl_hours: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -65,6 +70,12 @@ class CreateIntegrationBody:
         else:
             service_id = self.service_id
 
+        function_id: None | str | Unset
+        if isinstance(self.function_id, Unset):
+            function_id = UNSET
+        else:
+            function_id = self.function_id
+
         preview_enabled: bool | None | Unset
         if isinstance(self.preview_enabled, Unset):
             preview_enabled = UNSET
@@ -93,6 +104,8 @@ class CreateIntegrationBody:
             field_dict["auto_deploy"] = auto_deploy
         if service_id is not UNSET:
             field_dict["service_id"] = service_id
+        if function_id is not UNSET:
+            field_dict["function_id"] = function_id
         if preview_enabled is not UNSET:
             field_dict["preview_enabled"] = preview_enabled
         if preview_ttl_hours is not UNSET:
@@ -143,6 +156,15 @@ class CreateIntegrationBody:
 
         service_id = _parse_service_id(d.pop("service_id", UNSET))
 
+        def _parse_function_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        function_id = _parse_function_id(d.pop("function_id", UNSET))
+
         def _parse_preview_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -168,6 +190,7 @@ class CreateIntegrationBody:
             auto_build=auto_build,
             auto_deploy=auto_deploy,
             service_id=service_id,
+            function_id=function_id,
             preview_enabled=preview_enabled,
             preview_ttl_hours=preview_ttl_hours,
         )

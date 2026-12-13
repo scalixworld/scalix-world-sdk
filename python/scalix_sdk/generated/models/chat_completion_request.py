@@ -21,7 +21,7 @@ class ChatCompletionRequest:
 
     Attributes:
         messages (list[ChatMessage]):
-        model (str):  Example: scalix-lumio-lite.
+        model (str):  Example: scalix-auto/free.
         max_tokens (int | None | Unset):
         temperature (float | None | Unset):
         top_p (float | None | Unset):

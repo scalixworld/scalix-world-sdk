@@ -7,8 +7,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.chat_completion_response_choices import ChatCompletionResponseChoices
-    from ..models.chat_completion_response_usage import ChatCompletionResponseUsage
+    from ..models.chat_completion_choice import ChatCompletionChoice
+    from ..models.chat_completion_usage import ChatCompletionUsage
 
 
 T = TypeVar("T", bound="ChatCompletionResponse")
@@ -23,17 +23,16 @@ class ChatCompletionResponse:
         object_ (str):  Example: chat.completion.
         created (int):
         model (str):
-        choices (ChatCompletionResponseChoices): Completion choices; each carries an index, a message, and a finish
-            reason.
-        usage (ChatCompletionResponseUsage): Token usage accounting (prompt/completion/total).
+        choices (list[ChatCompletionChoice]): Completion choices; each carries an index, a message, and a finish reason.
+        usage (ChatCompletionUsage): Token usage accounting (prompt/completion/total).
     """
 
     id: str
     object_: str
     created: int
     model: str
-    choices: ChatCompletionResponseChoices
-    usage: ChatCompletionResponseUsage
+    choices: list[ChatCompletionChoice]
+    usage: ChatCompletionUsage
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +44,10 @@ class ChatCompletionResponse:
 
         model = self.model
 
-        choices = self.choices.to_dict()
+        choices = []
+        for choices_item_data in self.choices:
+            choices_item = choices_item_data.to_dict()
+            choices.append(choices_item)
 
         usage = self.usage.to_dict()
 
@@ -66,8 +68,8 @@ class ChatCompletionResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.chat_completion_response_choices import ChatCompletionResponseChoices
-        from ..models.chat_completion_response_usage import ChatCompletionResponseUsage
+        from ..models.chat_completion_choice import ChatCompletionChoice
+        from ..models.chat_completion_usage import ChatCompletionUsage
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -78,9 +80,14 @@ class ChatCompletionResponse:
 
         model = d.pop("model")
 
-        choices = ChatCompletionResponseChoices.from_dict(d.pop("choices"))
+        choices = []
+        _choices = d.pop("choices")
+        for choices_item_data in _choices:
+            choices_item = ChatCompletionChoice.from_dict(choices_item_data)
 
-        usage = ChatCompletionResponseUsage.from_dict(d.pop("usage"))
+            choices.append(choices_item)
+
+        usage = ChatCompletionUsage.from_dict(d.pop("usage"))
 
         chat_completion_response = cls(
             id=id,

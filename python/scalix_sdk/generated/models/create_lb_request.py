@@ -105,9 +105,9 @@ class CreateLbRequest:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                health_check_type_1 = HealthCheckConfig.from_dict(data)
+                health_check_type_0 = HealthCheckConfig.from_dict(data)
 
-                return health_check_type_1
+                return health_check_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast("HealthCheckConfig | None | Unset", data)

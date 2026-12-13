@@ -32,6 +32,9 @@ class DomainJson:
             "DNS doesn't point to our edge" instead of a silent stuck 'none'/'failed'.
         cname_target (None | str | Unset):
         run_service (None | str | Unset): Run service this domain serves (absent = the project's API surface).
+        storage_bucket (None | str | Unset):
+        function_name (None | str | Unset): Function this domain serves (absent = not a function target).
+        edge_ip (None | str | Unset): Gateway IP for apex A-record setup (absent if not configured).
     """
 
     id: str
@@ -49,6 +52,9 @@ class DomainJson:
     ssl_error: None | str | Unset = UNSET
     cname_target: None | str | Unset = UNSET
     run_service: None | str | Unset = UNSET
+    storage_bucket: None | str | Unset = UNSET
+    function_name: None | str | Unset = UNSET
+    edge_ip: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -94,6 +100,24 @@ class DomainJson:
         else:
             run_service = self.run_service
 
+        storage_bucket: None | str | Unset
+        if isinstance(self.storage_bucket, Unset):
+            storage_bucket = UNSET
+        else:
+            storage_bucket = self.storage_bucket
+
+        function_name: None | str | Unset
+        if isinstance(self.function_name, Unset):
+            function_name = UNSET
+        else:
+            function_name = self.function_name
+
+        edge_ip: None | str | Unset
+        if isinstance(self.edge_ip, Unset):
+            edge_ip = UNSET
+        else:
+            edge_ip = self.edge_ip
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -118,6 +142,12 @@ class DomainJson:
             field_dict["cname_target"] = cname_target
         if run_service is not UNSET:
             field_dict["run_service"] = run_service
+        if storage_bucket is not UNSET:
+            field_dict["storage_bucket"] = storage_bucket
+        if function_name is not UNSET:
+            field_dict["function_name"] = function_name
+        if edge_ip is not UNSET:
+            field_dict["edge_ip"] = edge_ip
 
         return field_dict
 
@@ -175,6 +205,33 @@ class DomainJson:
 
         run_service = _parse_run_service(d.pop("run_service", UNSET))
 
+        def _parse_storage_bucket(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        storage_bucket = _parse_storage_bucket(d.pop("storage_bucket", UNSET))
+
+        def _parse_function_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        function_name = _parse_function_name(d.pop("function_name", UNSET))
+
+        def _parse_edge_ip(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        edge_ip = _parse_edge_ip(d.pop("edge_ip", UNSET))
+
         domain_json = cls(
             id=id,
             project_id=project_id,
@@ -191,6 +248,9 @@ class DomainJson:
             ssl_error=ssl_error,
             cname_target=cname_target,
             run_service=run_service,
+            storage_bucket=storage_bucket,
+            function_name=function_name,
+            edge_ip=edge_ip,
         )
 
         domain_json.additional_properties = d

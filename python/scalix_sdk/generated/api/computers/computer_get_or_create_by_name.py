@@ -1,0 +1,212 @@
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.computer_create_request import ComputerCreateRequest
+from ...models.computer_info import ComputerInfo
+from ...models.error_response import ErrorResponse
+from ...types import Response
+
+
+def _get_kwargs(
+    name: str,
+    *,
+    body: ComputerCreateRequest,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
+    _kwargs: dict[str, Any] = {
+        "method": "put",
+        "url": "/v1/computers/by-name/{name}".format(
+            name=quote(str(name), safe=""),
+        ),
+    }
+
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ComputerInfo | ErrorResponse | None:
+    if response.status_code == 200:
+        response_200 = ComputerInfo.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 201:
+        response_201 = ComputerInfo.from_dict(response.json())
+
+        return response_201
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
+
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ComputerInfo | ErrorResponse]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    name: str,
+    *,
+    client: AuthenticatedClient,
+    body: ComputerCreateRequest,
+) -> Response[ComputerInfo | ErrorResponse]:
+    """Get or create a Computer by name.
+
+     Idempotent: the first call creates the machine (201), every identical
+    repeat returns the existing one (200). Resource changes on a repeat are
+    ignored — the existing machine wins. Use this instead of create when an
+    agent may retry.
+
+    Args:
+        name (str):
+        body (ComputerCreateRequest): Request body for creating a Computer.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ComputerInfo | ErrorResponse]
+    """
+
+    kwargs = _get_kwargs(
+        name=name,
+        body=body,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    name: str,
+    *,
+    client: AuthenticatedClient,
+    body: ComputerCreateRequest,
+) -> ComputerInfo | ErrorResponse | None:
+    """Get or create a Computer by name.
+
+     Idempotent: the first call creates the machine (201), every identical
+    repeat returns the existing one (200). Resource changes on a repeat are
+    ignored — the existing machine wins. Use this instead of create when an
+    agent may retry.
+
+    Args:
+        name (str):
+        body (ComputerCreateRequest): Request body for creating a Computer.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ComputerInfo | ErrorResponse
+    """
+
+    return sync_detailed(
+        name=name,
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    name: str,
+    *,
+    client: AuthenticatedClient,
+    body: ComputerCreateRequest,
+) -> Response[ComputerInfo | ErrorResponse]:
+    """Get or create a Computer by name.
+
+     Idempotent: the first call creates the machine (201), every identical
+    repeat returns the existing one (200). Resource changes on a repeat are
+    ignored — the existing machine wins. Use this instead of create when an
+    agent may retry.
+
+    Args:
+        name (str):
+        body (ComputerCreateRequest): Request body for creating a Computer.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ComputerInfo | ErrorResponse]
+    """
+
+    kwargs = _get_kwargs(
+        name=name,
+        body=body,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    name: str,
+    *,
+    client: AuthenticatedClient,
+    body: ComputerCreateRequest,
+) -> ComputerInfo | ErrorResponse | None:
+    """Get or create a Computer by name.
+
+     Idempotent: the first call creates the machine (201), every identical
+    repeat returns the existing one (200). Resource changes on a repeat are
+    ignored — the existing machine wins. Use this instead of create when an
+    agent may retry.
+
+    Args:
+        name (str):
+        body (ComputerCreateRequest): Request body for creating a Computer.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ComputerInfo | ErrorResponse
+    """
+
+    return (
+        await asyncio_detailed(
+            name=name,
+            client=client,
+            body=body,
+        )
+    ).parsed

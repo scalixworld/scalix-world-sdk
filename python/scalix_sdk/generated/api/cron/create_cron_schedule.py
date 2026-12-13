@@ -5,14 +5,14 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.create_cron_schedule_body import CreateCronScheduleBody
+from ...models.cron_schedule_create_request import CronScheduleCreateRequest
 from ...models.error_response import ErrorResponse
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: CreateCronScheduleBody,
+    body: CronScheduleCreateRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -35,6 +35,11 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast("Any", None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -66,14 +71,19 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: CreateCronScheduleBody,
+    body: CronScheduleCreateRequest,
 ) -> Response[Any | ErrorResponse]:
     """Create a cron schedule.
 
      Creates a new scheduled job.
 
     Args:
-        body (CreateCronScheduleBody):
+        body (CronScheduleCreateRequest): Create a scheduled job. `action_type` + `action_config`
+            are a PAIR — the
+            config keys are validated per type (audit 2026-10-21: this body was a
+            bare `object` in the contract and the shipped CLI posted the wrong key,
+            so every CLI create 400'd). Mirrors platform-services
+            `cron::api::CreateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -97,14 +107,19 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: CreateCronScheduleBody,
+    body: CronScheduleCreateRequest,
 ) -> Any | ErrorResponse | None:
     """Create a cron schedule.
 
      Creates a new scheduled job.
 
     Args:
-        body (CreateCronScheduleBody):
+        body (CronScheduleCreateRequest): Create a scheduled job. `action_type` + `action_config`
+            are a PAIR — the
+            config keys are validated per type (audit 2026-10-21: this body was a
+            bare `object` in the contract and the shipped CLI posted the wrong key,
+            so every CLI create 400'd). Mirrors platform-services
+            `cron::api::CreateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,14 +138,19 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: CreateCronScheduleBody,
+    body: CronScheduleCreateRequest,
 ) -> Response[Any | ErrorResponse]:
     """Create a cron schedule.
 
      Creates a new scheduled job.
 
     Args:
-        body (CreateCronScheduleBody):
+        body (CronScheduleCreateRequest): Create a scheduled job. `action_type` + `action_config`
+            are a PAIR — the
+            config keys are validated per type (audit 2026-10-21: this body was a
+            bare `object` in the contract and the shipped CLI posted the wrong key,
+            so every CLI create 400'd). Mirrors platform-services
+            `cron::api::CreateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,14 +172,19 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: CreateCronScheduleBody,
+    body: CronScheduleCreateRequest,
 ) -> Any | ErrorResponse | None:
     """Create a cron schedule.
 
      Creates a new scheduled job.
 
     Args:
-        body (CreateCronScheduleBody):
+        body (CronScheduleCreateRequest): Create a scheduled job. `action_type` + `action_config`
+            are a PAIR — the
+            config keys are validated per type (audit 2026-10-21: this body was a
+            bare `object` in the contract and the shipped CLI posted the wrong key,
+            so every CLI create 400'd). Mirrors platform-services
+            `cron::api::CreateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

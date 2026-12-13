@@ -20,6 +20,14 @@ class UpdateIntegrationBody:
         auto_build (bool | None | Unset):
         auto_deploy (bool | None | Unset):
         service_id (None | str | Unset):
+        function_id (None | str | Unset): Tri-state like the functions crate's `cron_expression`: absent = keep
+            the current link, null = clear it (the console's "None" option), and a
+            string = set it. A plain Option cannot tell "clear" from "not sent",
+            which made an un-picked function target impossible to remove.
+            serde's derive alone is not enough: with a plain
+            `Option<Option<String>>`, JSON `null` also deserializes to `None`
+            (reads as "absent"), so the custom deserializer below lifts a present
+            field — null included — into the outer Some.
         preview_enabled (bool | None | Unset):
         preview_ttl_hours (int | None | Unset):
         status (None | str | Unset):
@@ -29,6 +37,7 @@ class UpdateIntegrationBody:
     auto_build: bool | None | Unset = UNSET
     auto_deploy: bool | None | Unset = UNSET
     service_id: None | str | Unset = UNSET
+    function_id: None | str | Unset = UNSET
     preview_enabled: bool | None | Unset = UNSET
     preview_ttl_hours: int | None | Unset = UNSET
     status: None | str | Unset = UNSET
@@ -59,6 +68,12 @@ class UpdateIntegrationBody:
         else:
             service_id = self.service_id
 
+        function_id: None | str | Unset
+        if isinstance(self.function_id, Unset):
+            function_id = UNSET
+        else:
+            function_id = self.function_id
+
         preview_enabled: bool | None | Unset
         if isinstance(self.preview_enabled, Unset):
             preview_enabled = UNSET
@@ -88,6 +103,8 @@ class UpdateIntegrationBody:
             field_dict["auto_deploy"] = auto_deploy
         if service_id is not UNSET:
             field_dict["service_id"] = service_id
+        if function_id is not UNSET:
+            field_dict["function_id"] = function_id
         if preview_enabled is not UNSET:
             field_dict["preview_enabled"] = preview_enabled
         if preview_ttl_hours is not UNSET:
@@ -137,6 +154,15 @@ class UpdateIntegrationBody:
 
         service_id = _parse_service_id(d.pop("service_id", UNSET))
 
+        def _parse_function_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast("None | str | Unset", data)
+
+        function_id = _parse_function_id(d.pop("function_id", UNSET))
+
         def _parse_preview_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -169,6 +195,7 @@ class UpdateIntegrationBody:
             auto_build=auto_build,
             auto_deploy=auto_deploy,
             service_id=service_id,
+            function_id=function_id,
             preview_enabled=preview_enabled,
             preview_ttl_hours=preview_ttl_hours,
             status=status,

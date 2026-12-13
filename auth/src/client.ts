@@ -106,6 +106,35 @@ export class ScalixAuthClient {
     return this.fetchJson('/v1/auth/oauth/authorize', { provider, redirect_url: redirectUrl })
   }
 
+  /**
+   * Sign in with a project-configured OIDC provider (Apple, Microsoft, Auth0,
+   * Keycloak, ...). Sugar over signInWithOAuth with the `oidc:<slug>` provider
+   * name; providers are registered per project by the console/admin API.
+   */
+  async signInWithOidc(slug: string, redirectUrl: string): Promise<{ url: string }> {
+    return this.signInWithOAuth(`oidc:${slug}`, redirectUrl)
+  }
+
+  /**
+   * Complete an OAuth/OIDC sign-in after the IdP redirects back with a code.
+   * Exchanges the code (with the authorize-step state) for a Scalix session.
+   */
+  async completeOAuthSignIn(
+    provider: string,
+    code: string,
+    redirectUrl: string,
+    state: string,
+  ): Promise<AuthResponse> {
+    const resp = await this.post('/v1/auth/oauth/callback', {
+      provider,
+      code,
+      redirect_url: redirectUrl,
+      state,
+    })
+    this.setSession(resp)
+    return resp
+  }
+
   async signInAnonymously(): Promise<AuthResponse> {
     const resp = await this.post('/v1/auth/anonymous', {})
     this.setSession(resp)

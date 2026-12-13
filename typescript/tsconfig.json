@@ -19,6 +19,7 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
+  "// note": "Builds the generated client (src/generated). noUnusedLocals/Parameters are off because generated code legitimately has unused symbols; DOM lib is needed for the fetch client (BodyInit etc.).",
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }

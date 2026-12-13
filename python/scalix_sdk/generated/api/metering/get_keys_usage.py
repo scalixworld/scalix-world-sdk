@@ -64,10 +64,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[ErrorResponse | KeysUsageResponse]:
-    """List per-key usage for the org.
+    r"""List the org's API keys with their IAM-tracked metadata.
 
-     Returns each of the organization's API keys with its request count for the
-    current billing month. Requires the `metering:read` scope.
+     XW-63: this is METADATA-ONLY — it returns each of the organization's API keys
+    with the authoritative metadata IAM holds (id, name, non-secret prefix,
+    `last_used_at`). Per-key *request counts* are NOT tracked: metering is keyed
+    by org/project (see docs/IDENTITY.md), not by individual key, so there is no
+    honest per-key total to return. The previous OpenAPI summary claimed
+    \"per-API-key request counts for the current month\" while the body carried no
+    counts — the description is corrected to match what is actually served.
+    Response fields are unchanged (published surface). Org/project usage totals
+    live at `/v1/usage/{id}`. Requires the `metering:read` scope.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -90,10 +97,17 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> ErrorResponse | KeysUsageResponse | None:
-    """List per-key usage for the org.
+    r"""List the org's API keys with their IAM-tracked metadata.
 
-     Returns each of the organization's API keys with its request count for the
-    current billing month. Requires the `metering:read` scope.
+     XW-63: this is METADATA-ONLY — it returns each of the organization's API keys
+    with the authoritative metadata IAM holds (id, name, non-secret prefix,
+    `last_used_at`). Per-key *request counts* are NOT tracked: metering is keyed
+    by org/project (see docs/IDENTITY.md), not by individual key, so there is no
+    honest per-key total to return. The previous OpenAPI summary claimed
+    \"per-API-key request counts for the current month\" while the body carried no
+    counts — the description is corrected to match what is actually served.
+    Response fields are unchanged (published surface). Org/project usage totals
+    live at `/v1/usage/{id}`. Requires the `metering:read` scope.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,10 +126,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[ErrorResponse | KeysUsageResponse]:
-    """List per-key usage for the org.
+    r"""List the org's API keys with their IAM-tracked metadata.
 
-     Returns each of the organization's API keys with its request count for the
-    current billing month. Requires the `metering:read` scope.
+     XW-63: this is METADATA-ONLY — it returns each of the organization's API keys
+    with the authoritative metadata IAM holds (id, name, non-secret prefix,
+    `last_used_at`). Per-key *request counts* are NOT tracked: metering is keyed
+    by org/project (see docs/IDENTITY.md), not by individual key, so there is no
+    honest per-key total to return. The previous OpenAPI summary claimed
+    \"per-API-key request counts for the current month\" while the body carried no
+    counts — the description is corrected to match what is actually served.
+    Response fields are unchanged (published surface). Org/project usage totals
+    live at `/v1/usage/{id}`. Requires the `metering:read` scope.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,10 +157,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> ErrorResponse | KeysUsageResponse | None:
-    """List per-key usage for the org.
+    r"""List the org's API keys with their IAM-tracked metadata.
 
-     Returns each of the organization's API keys with its request count for the
-    current billing month. Requires the `metering:read` scope.
+     XW-63: this is METADATA-ONLY — it returns each of the organization's API keys
+    with the authoritative metadata IAM holds (id, name, non-secret prefix,
+    `last_used_at`). Per-key *request counts* are NOT tracked: metering is keyed
+    by org/project (see docs/IDENTITY.md), not by individual key, so there is no
+    honest per-key total to return. The previous OpenAPI summary claimed
+    \"per-API-key request counts for the current month\" while the body carried no
+    counts — the description is corrected to match what is actually served.
+    Response fields are unchanged (published surface). Org/project usage totals
+    live at `/v1/usage/{id}`. Requires the `metering:read` scope.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

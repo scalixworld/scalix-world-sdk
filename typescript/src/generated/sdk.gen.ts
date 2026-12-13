@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client/index.js';
-import type { AddDomainData, AddDomainErrors, AddDomainResponses, AddLoadBalancerBackendData, AddLoadBalancerBackendErrors, AddLoadBalancerBackendResponses, AddVpcPeerData, AddVpcPeerErrors, AddVpcPeerResponses, AnalyzeSentimentData, AnalyzeSentimentErrors, AnalyzeSentimentResponses, AuthorizeOauthData, AuthorizeOauthErrors, AuthorizeOauthResponses, AutocompleteTextData, AutocompleteTextErrors, AutocompleteTextResponses, BatchSqlData, BatchSqlErrors, BatchSqlResponses, BatchUpsertVectorsData, BatchUpsertVectorsErrors, BatchUpsertVectorsResponses, BulkImportEnvVarsData, BulkImportEnvVarsErrors, BulkImportEnvVarsResponses, CallMcpToolData, CallMcpToolErrors, CallMcpToolResponses, CancelBuildData, CancelBuildErrors, CancelBuildResponses, ChallengeMfaData, ChallengeMfaErrors, ChallengeMfaResponses, ChatCompletionData, ChatCompletionErrors, ChatCompletionResponses, CheckGrammarData, CheckGrammarErrors, CheckGrammarResponses, ClearShieldCrawlerPolicyData, ClearShieldCrawlerPolicyErrors, ClearShieldCrawlerPolicyResponses, CreateBucketData, CreateBucketErrors, CreateBucketResponses, CreateBuildData, CreateBuildErrors, CreateBuildResponses, CreateCronScheduleData, CreateCronScheduleErrors, CreateCronScheduleResponses, CreateDeploymentData, CreateDeploymentErrors, CreateDeploymentResponses, CreateDocgenData, CreateDocgenErrors, CreateDocgenResponses, CreateEmbeddingsData, CreateEmbeddingsErrors, CreateEmbeddingsResponses, CreateEventSubscriptionData, CreateEventSubscriptionErrors, CreateEventSubscriptionResponses, CreateEventTopicData, CreateEventTopicErrors, CreateEventTopicResponses, CreateFunctionData, CreateFunctionErrors, CreateFunctionResponses, CreateGdprRequestData, CreateGdprRequestErrors, CreateGdprRequestResponses, CreateGithubInstallationTokenData, CreateGithubInstallationTokenErrors, CreateGithubInstallationTokenResponses, CreateIntegrationData, CreateIntegrationErrors, CreateIntegrationResponses, CreateLoadBalancerData, CreateLoadBalancerErrors, CreateLoadBalancerResponses, CreateServiceData, CreateServiceErrors, CreateServiceResponses, CreateShieldCustomRuleData, CreateShieldCustomRuleErrors, CreateShieldCustomRuleResponses, CreateVectorCollectionData, CreateVectorCollectionErrors, CreateVectorCollectionResponses, CreateVpcData, CreateVpcErrors, CreateVpcResponses, CreateWafRuleData, CreateWafRuleErrors, CreateWafRuleResponses, DecryptDataData, DecryptDataErrors, DecryptDataResponses, DeleteBucketData, DeleteBucketErrors, DeleteBucketResponses, DeleteCronScheduleData, DeleteCronScheduleErrors, DeleteCronScheduleResponses, DeleteDeploymentData, DeleteDeploymentErrors, DeleteDeploymentResponses, DeleteDomainData, DeleteDomainErrors, DeleteDomainResponses, DeleteEnvVarData, DeleteEnvVarErrors, DeleteEnvVarResponses, DeleteEventSubscriptionData, DeleteEventSubscriptionErrors, DeleteEventSubscriptionResponses, DeleteEventTopicData, DeleteEventTopicErrors, DeleteEventTopicResponses, DeleteFunctionData, DeleteFunctionErrors, DeleteFunctionResponses, DeleteIntegrationData, DeleteIntegrationErrors, DeleteIntegrationResponses, DeleteLoadBalancerData, DeleteLoadBalancerErrors, DeleteLoadBalancerResponses, DeleteMfaFactorData, DeleteMfaFactorErrors, DeleteMfaFactorResponses, DeleteObjectData, DeleteObjectErrors, DeleteObjectResponses, DeleteRagDocumentData, DeleteRagDocumentErrors, DeleteRagDocumentResponses, DeleteRegistryManifestData, DeleteRegistryManifestErrors, DeleteRegistryManifestResponses, DeleteServiceData, DeleteServiceErrors, DeleteServiceResponses, DeleteShieldCustomRuleData, DeleteShieldCustomRuleErrors, DeleteShieldCustomRuleResponses, DeleteVpcData, DeleteVpcErrors, DeleteVpcResponses, DeleteWafRuleData, DeleteWafRuleErrors, DeleteWafRuleResponses, DetectAnomaliesData, DetectAnomaliesErrors, DetectAnomaliesResponses, DownloadDocgenData, DownloadDocgenErrors, DownloadDocgenResponses, EncryptDataData, EncryptDataErrors, EncryptDataResponses, EnrollMfaData, EnrollMfaErrors, EnrollMfaResponses, ExecuteSqlData, ExecuteSqlErrors, ExecuteSqlResponses, ExportAuditLogData, ExportAuditLogErrors, ExportAuditLogResponses, ExportAuthUserData, ExportAuthUserErrors, ExportAuthUserResponses, GenerateImageData, GenerateImageErrors, GenerateImageResponses, GenerateSpeechData, GenerateSpeechErrors, GenerateSpeechResponses, GetAiProvidersStatusData, GetAiProvidersStatusErrors, GetAiProvidersStatusResponses, GetAuthUserData, GetAuthUserErrors, GetAuthUserResponses, GetBuildData, GetBuildErrors, GetBuildLogsData, GetBuildLogsErrors, GetBuildLogsResponses, GetBuildResponses, GetComplianceStatusData, GetComplianceStatusErrors, GetComplianceStatusResponses, GetCronScheduleData, GetCronScheduleErrors, GetCronScheduleResponses, GetDeploymentData, GetDeploymentErrors, GetDeploymentLogsData, GetDeploymentLogsErrors, GetDeploymentLogsResponses, GetDeploymentResponses, GetDocgenHistoryData, GetDocgenHistoryErrors, GetDocgenHistoryResponses, GetDocgenStatusData, GetDocgenStatusErrors, GetDocgenStatusResponses, GetDomainData, GetDomainErrors, GetDomainResponses, GetEventSubscriptionData, GetEventSubscriptionErrors, GetEventSubscriptionResponses, GetEventTopicData, GetEventTopicErrors, GetEventTopicResponses, GetFunctionData, GetFunctionErrors, GetFunctionLogsData, GetFunctionLogsErrors, GetFunctionLogsResponses, GetFunctionResponses, GetGdprRequestData, GetGdprRequestErrors, GetGdprRequestResponses, GetIntegrationData, GetIntegrationErrors, GetIntegrationResponses, GetKeysUsageData, GetKeysUsageErrors, GetKeysUsageResponses, GetKeyUsageData, GetKeyUsageErrors, GetKeyUsageResponses, GetLoadBalancerData, GetLoadBalancerErrors, GetLoadBalancerResponses, GetMeData, GetMeErrors, GetMeResponses, GetMigrationPlanData, GetMigrationPlanErrors, GetMigrationPlanResponses, GetObjectData, GetObjectErrors, GetObjectResponses, GetOpenapiSpecData, GetOpenapiSpecResponses, GetRagStatusData, GetRagStatusErrors, GetRagStatusResponses, GetRegistryBlobData, GetRegistryBlobErrors, GetRegistryBlobResponses, GetRegistryCatalogData, GetRegistryCatalogErrors, GetRegistryCatalogResponses, GetRegistryManifestData, GetRegistryManifestErrors, GetRegistryManifestResponses, GetResearchStatusData, GetResearchStatusErrors, GetResearchStatusResponses, GetScalingSuggestionsData, GetScalingSuggestionsErrors, GetScalingSuggestionsResponses, GetSchemaData, GetSchemaErrors, GetSchemaRelationshipsData, GetSchemaRelationshipsErrors, GetSchemaRelationshipsResponses, GetSchemaResponses, GetSearchStatsData, GetSearchStatsErrors, GetSearchStatsResponses, GetServiceData, GetServiceErrors, GetServiceMetricsData, GetServiceMetricsErrors, GetServiceMetricsResponses, GetServiceResponses, GetServicesStatusData, GetServicesStatusErrors, GetServicesStatusResponses, GetShieldConfigData, GetShieldConfigErrors, GetShieldConfigResponses, GetShieldRobotsTxtData, GetShieldRobotsTxtErrors, GetShieldRobotsTxtResponses, GetShieldStatsData, GetShieldStatsErrors, GetShieldStatsResponses, GetTableSchemaData, GetTableSchemaErrors, GetTableSchemaResponses, GetUsageSummaryData, GetUsageSummaryErrors, GetUsageSummaryResponses, GetUserBudgetData, GetUserBudgetErrors, GetUserBudgetResponses, GetUserInfoData, GetUserInfoErrors, GetUserInfoResponses, GetUserStatsData, GetUserStatsErrors, GetUserStatsResponses, GetVpcConfigData, GetVpcConfigErrors, GetVpcConfigResponses, GetVpcData, GetVpcErrors, GetVpcResponses, GetWafStatsData, GetWafStatsErrors, GetWafStatsResponses, HeadObjectData, HeadObjectErrors, HeadObjectResponses, HeadRegistryBlobData, HeadRegistryBlobErrors, HeadRegistryBlobResponses, HeadRegistryManifestData, HeadRegistryManifestErrors, HeadRegistryManifestResponses, HealthzData, HealthzResponses, InvokeFunctionData, InvokeFunctionErrors, InvokeFunctionResponses, KvDelData, KvDelErrors, KvDelResponses, KvExistsData, KvExistsErrors, KvExistsResponses, KvGetData, KvGetErrors, KvGetResponses, KvKeysData, KvKeysErrors, KvKeysResponses, KvSetData, KvSetErrors, KvSetResponses, LinkIdentityData, LinkIdentityErrors, LinkIdentityResponses, ListAuthUserConsentData, ListAuthUserConsentErrors, ListAuthUserConsentResponses, ListBucketsData, ListBucketsErrors, ListBucketsResponses, ListBuildsData, ListBuildsErrors, ListBuildsResponses, ListCronExecutionsData, ListCronExecutionsErrors, ListCronExecutionsResponses, ListCronSchedulesData, ListCronSchedulesErrors, ListCronSchedulesResponses, ListDeploymentInstancesData, ListDeploymentInstancesErrors, ListDeploymentInstancesResponses, ListDeploymentsData, ListDeploymentsErrors, ListDeploymentsResponses, ListDeploymentVersionsData, ListDeploymentVersionsErrors, ListDeploymentVersionsResponses, ListDocgenFormatsData, ListDocgenFormatsErrors, ListDocgenFormatsResponses, ListDocgenTemplatesData, ListDocgenTemplatesErrors, ListDocgenTemplatesResponses, ListDocgenVersionsData, ListDocgenVersionsErrors, ListDocgenVersionsResponses, ListDomainsData, ListDomainsErrors, ListDomainsResponses, ListEnvVarsData, ListEnvVarsErrors, ListEnvVarsResponses, ListEventTopicsData, ListEventTopicsErrors, ListEventTopicsResponses, ListFunctionInvocationsData, ListFunctionInvocationsErrors, ListFunctionInvocationsResponses, ListFunctionsData, ListFunctionsErrors, ListFunctionsResponses, ListGdprRequestsData, ListGdprRequestsErrors, ListGdprRequestsResponses, ListGithubInstallationsData, ListGithubInstallationsErrors, ListGithubInstallationsResponses, ListGithubReposData, ListGithubReposErrors, ListGithubReposResponses, ListIntegrationsData, ListIntegrationsErrors, ListIntegrationsResponses, ListLoadBalancersData, ListLoadBalancersErrors, ListLoadBalancersResponses, ListMcpToolsData, ListMcpToolsErrors, ListMcpToolsResponses, ListMfaFactorsData, ListMfaFactorsErrors, ListMfaFactorsResponses, ListModelsData, ListModelsErrors, ListModelsResponses, ListObjectsData, ListObjectsErrors, ListObjectsResponses, ListPiiColumnsData, ListPiiColumnsErrors, ListPiiColumnsResponses, ListQueryLogsData, ListQueryLogsErrors, ListQueryLogsResponses, ListRagDocumentsData, ListRagDocumentsErrors, ListRagDocumentsResponses, ListRegistryTagsData, ListRegistryTagsErrors, ListRegistryTagsResponses, ListSearchSourcesData, ListSearchSourcesErrors, ListSearchSourcesResponses, ListServiceInstancesData, ListServiceInstancesErrors, ListServiceInstancesResponses, ListServiceRevisionsData, ListServiceRevisionsErrors, ListServiceRevisionsResponses, ListServicesData, ListServicesErrors, ListServicesResponses, ListSessionsData, ListSessionsErrors, ListSessionsResponses, ListShieldCrawlersData, ListShieldCrawlersErrors, ListShieldCrawlersResponses, ListShieldEventsData, ListShieldEventsErrors, ListShieldEventsResponses, ListSubscriptionDeliveriesData, ListSubscriptionDeliveriesErrors, ListSubscriptionDeliveriesResponses, ListTopicEventsData, ListTopicEventsErrors, ListTopicEventsResponses, ListTopicSubscriptionsData, ListTopicSubscriptionsErrors, ListTopicSubscriptionsResponses, ListUserOrgsData, ListUserOrgsErrors, ListUserOrgsResponses, ListVectorCollectionsData, ListVectorCollectionsErrors, ListVectorCollectionsResponses, ListVpcPeersData, ListVpcPeersErrors, ListVpcPeersResponses, ListVpcsData, ListVpcsErrors, ListVpcsResponses, ListWafEventsData, ListWafEventsErrors, ListWafEventsResponses, ListWafRulesData, ListWafRulesErrors, ListWafRulesResponses, ListWebhooksData, ListWebhooksErrors, ListWebhooksResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutErrors, LogoutResponses, NaturalLanguageToSqlData, NaturalLanguageToSqlErrors, NaturalLanguageToSqlResponses, OauthCallbackData, OauthCallbackErrors, OauthCallbackResponses, OptimizeQueryData, OptimizeQueryErrors, OptimizeQueryResponses, PresignObjectData, PresignObjectErrors, PresignObjectResponses, PreviewDocgenData, PreviewDocgenErrors, PreviewDocgenResponses, ProvisionDomainSslData, ProvisionDomainSslErrors, ProvisionDomainSslResponses, PublishEventData, PublishEventErrors, PublishEventResponses, PutObjectData, PutObjectErrors, PutObjectResponses, PutRegistryManifestData, PutRegistryManifestErrors, PutRegistryManifestResponses, QueryAuditLogData, QueryAuditLogErrors, QueryAuditLogResponses, QueryRagData, QueryRagErrors, QueryRagResponses, ReadyzData, ReadyzResponses, RealtimeWebsocketData, RealtimeWebsocketErrors, RecordAuthUserConsentData, RecordAuthUserConsentErrors, RecordAuthUserConsentResponses, RefreshTokenData, RefreshTokenErrors, RefreshTokenResponses, RegisterMigrationData, RegisterMigrationErrors, RegisterMigrationResponses, RegisterWebhookData, RegisterWebhookErrors, RegisterWebhookResponses, RegistryVersionCheckData, RegistryVersionCheckErrors, RegistryVersionCheckResponses, RemoveLoadBalancerBackendData, RemoveLoadBalancerBackendErrors, RemoveLoadBalancerBackendResponses, RemoveVpcPeerData, RemoveVpcPeerErrors, RemoveVpcPeerResponses, RequestPasswordResetData, RequestPasswordResetErrors, RequestPasswordResetResponses, ResendVerificationData, ResendVerificationErrors, ResendVerificationResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, RestartDeploymentData, RestartDeploymentErrors, RestartDeploymentResponses, RestorePitrData, RestorePitrErrors, RestorePitrResponses, ReviseDocgenData, ReviseDocgenErrors, ReviseDocgenResponses, RevokeSessionData, RevokeSessionErrors, RevokeSessionResponses, RollbackDeploymentData, RollbackDeploymentErrors, RollbackDeploymentResponses, RollbackServiceData, RollbackServiceErrors, RollbackServiceResponses, RotateEncryptionKeyData, RotateEncryptionKeyErrors, RotateEncryptionKeyResponses, RunDeepResearchData, RunDeepResearchErrors, RunDeepResearchResponses, RunResearchData, RunResearchErrors, RunResearchResponses, RunSearchIngestData, RunSearchIngestErrors, RunSearchIngestResponses, ScaleDeploymentData, ScaleDeploymentErrors, ScaleDeploymentResponses, SearchIndexData, SearchIndexErrors, SearchIndexResponses, SearchResearchData, SearchResearchErrors, SearchResearchResponses, SearchSchemaColumnsData, SearchSchemaColumnsErrors, SearchSchemaColumnsResponses, SearchVectorsData, SearchVectorsErrors, SearchVectorsResponses, SendMagicLinkData, SendMagicLinkErrors, SendMagicLinkResponses, SendOtpData, SendOtpErrors, SendOtpResponses, SetEnvVarData, SetEnvVarErrors, SetEnvVarResponses, SetShieldCrawlerIpRangesData, SetShieldCrawlerIpRangesErrors, SetShieldCrawlerIpRangesResponses, SetShieldCrawlerPolicyData, SetShieldCrawlerPolicyErrors, SetShieldCrawlerPolicyResponses, SignUpAnonymousData, SignUpAnonymousErrors, SignUpAnonymousResponses, SignUpData, SignUpErrors, SignUpResponses, StartRegistryBlobUploadData, StartRegistryBlobUploadErrors, StartRegistryBlobUploadResponses, StreamChatCompletionData, StreamChatCompletionErrors, StreamChatCompletionResponses, SubscribeRealtimeData, SubscribeRealtimeErrors, SubscribeRealtimeResponses, SummarizeTextData, SummarizeTextErrors, SummarizeTextResponses, TextVectorSearchData, TextVectorSearchErrors, TextVectorSearchResponses, TranscribeAudioData, TranscribeAudioErrors, TranscribeAudioResponses, TranslateTextData, TranslateTextErrors, TranslateTextResponses, TriggerCronScheduleData, TriggerCronScheduleErrors, TriggerCronScheduleResponses, UpdateAuthUserData, UpdateAuthUserErrors, UpdateAuthUserResponses, UpdateCronScheduleData, UpdateCronScheduleErrors, UpdateCronScheduleResponses, UpdateFunctionData, UpdateFunctionErrors, UpdateFunctionResponses, UpdateGdprRequestStatusData, UpdateGdprRequestStatusErrors, UpdateGdprRequestStatusResponses, UpdateIntegrationData, UpdateIntegrationErrors, UpdateIntegrationResponses, UpdateServiceData, UpdateServiceErrors, UpdateServiceResponses, UpdateShieldConfigData, UpdateShieldConfigErrors, UpdateShieldConfigResponses, UpdateShieldCustomRuleData, UpdateShieldCustomRuleErrors, UpdateShieldCustomRuleResponses, UpdateWafRuleData, UpdateWafRuleErrors, UpdateWafRuleResponses, UploadRagDocumentData, UploadRagDocumentErrors, UploadRagDocumentResponses, UpsertSearchSourceData, UpsertSearchSourceErrors, UpsertSearchSourceResponses, UpsertVectorsData, UpsertVectorsErrors, UpsertVectorsResponses, VerifyDomainData, VerifyDomainErrors, VerifyDomainResponses, VerifyEmailData, VerifyEmailErrors, VerifyEmailResponses, VerifyMagicLinkData, VerifyMagicLinkErrors, VerifyMagicLinkResponses, VerifyMfaData, VerifyMfaErrors, VerifyMfaResponses, VerifyOtpData, VerifyOtpErrors, VerifyOtpResponses } from './types.gen.js';
+import type { AnalyzeSentimentData, AnalyzeSentimentErrors, AnalyzeSentimentResponses, AutocompleteTextData, AutocompleteTextErrors, AutocompleteTextResponses, ChatCompletionData, ChatCompletionErrors, ChatCompletionResponses, CheckGrammarData, CheckGrammarErrors, CheckGrammarResponses, ComputerCreateData, ComputerCreateErrors, ComputerCreateResponses, ComputerDeleteData, ComputerDeleteErrors, ComputerDeleteResponses, ComputerExecData, ComputerExecErrors, ComputerExecResponses, ComputerGetData, ComputerGetErrors, ComputerGetOrCreateByNameData, ComputerGetOrCreateByNameErrors, ComputerGetOrCreateByNameResponses, ComputerGetResponses, ComputerListData, ComputerListErrors, ComputerListResponses, ComputerReadFileData, ComputerReadFileErrors, ComputerReadFileResponses, ComputerSetSshKeysData, ComputerSetSshKeysErrors, ComputerSetSshKeysResponses, ComputerStartData, ComputerStartErrors, ComputerStartResponses, ComputerStopData, ComputerStopErrors, ComputerStopResponses, ComputerWriteFilesData, ComputerWriteFilesErrors, ComputerWriteFilesResponses, CreateBucketData, CreateBucketErrors, CreateBucketResponses, CreateCronScheduleData, CreateCronScheduleErrors, CreateCronScheduleResponses, CreateDatabaseData, CreateDatabaseErrors, CreateDatabaseResponses, CreateDeploymentData, CreateDeploymentErrors, CreateDeploymentResponses, CreateDocgenData, CreateDocgenErrors, CreateDocgenResponses, CreateEmailTemplateData, CreateEmailTemplateErrors, CreateEmailTemplateResponses, CreateEmbeddingsData, CreateEmbeddingsErrors, CreateEmbeddingsResponses, CreateEventSubscriptionData, CreateEventSubscriptionErrors, CreateEventSubscriptionResponses, CreateEventTopicData, CreateEventTopicErrors, CreateEventTopicResponses, CreateFunctionData, CreateFunctionErrors, CreateFunctionResponses, DeleteBucketData, DeleteBucketErrors, DeleteBucketResponses, DeleteCronScheduleData, DeleteCronScheduleErrors, DeleteCronScheduleResponses, DeleteDatabaseData, DeleteDatabaseErrors, DeleteDatabaseResponses, DeleteDeploymentData, DeleteDeploymentErrors, DeleteDeploymentResponses, DeleteEmailTemplateData, DeleteEmailTemplateErrors, DeleteEmailTemplateResponses, DeleteEventSubscriptionData, DeleteEventSubscriptionErrors, DeleteEventSubscriptionResponses, DeleteEventTopicData, DeleteEventTopicErrors, DeleteEventTopicResponses, DeleteFunctionData, DeleteFunctionErrors, DeleteFunctionResponses, DeleteObjectData, DeleteObjectErrors, DeleteObjectResponses, DeleteRagDocumentData, DeleteRagDocumentErrors, DeleteRagDocumentResponses, DownloadDocgenData, DownloadDocgenErrors, DownloadDocgenResponses, GenerateImageData, GenerateImageErrors, GenerateImageResponses, GenerateSpeechData, GenerateSpeechErrors, GenerateSpeechResponses, GetAiProvidersStatusData, GetAiProvidersStatusErrors, GetAiProvidersStatusResponses, GetCronScheduleData, GetCronScheduleErrors, GetCronScheduleResponses, GetDatabaseData, GetDatabaseErrors, GetDatabaseResponses, GetDeploymentData, GetDeploymentErrors, GetDeploymentLogsData, GetDeploymentLogsErrors, GetDeploymentLogsResponses, GetDeploymentResponses, GetDocgenHistoryData, GetDocgenHistoryErrors, GetDocgenHistoryResponses, GetDocgenStatusData, GetDocgenStatusErrors, GetDocgenStatusResponses, GetEventSubscriptionData, GetEventSubscriptionErrors, GetEventSubscriptionResponses, GetEventTopicData, GetEventTopicErrors, GetEventTopicResponses, GetFunctionData, GetFunctionErrors, GetFunctionLogsData, GetFunctionLogsErrors, GetFunctionLogsResponses, GetFunctionResponses, GetKeysUsageData, GetKeysUsageErrors, GetKeysUsageResponses, GetObjectData, GetObjectErrors, GetObjectResponses, GetRagStatusData, GetRagStatusErrors, GetRagStatusResponses, GetResearchStatusData, GetResearchStatusErrors, GetResearchStatusResponses, InvokeFunctionData, InvokeFunctionErrors, InvokeFunctionResponses, KvDelData, KvDelErrors, KvDelResponses, KvExistsData, KvExistsErrors, KvExistsResponses, KvGetData, KvGetErrors, KvGetResponses, KvKeysData, KvKeysErrors, KvKeysResponses, KvSetData, KvSetErrors, KvSetResponses, ListBucketsData, ListBucketsErrors, ListBucketsResponses, ListCronExecutionsData, ListCronExecutionsErrors, ListCronExecutionsResponses, ListCronSchedulesData, ListCronSchedulesErrors, ListCronSchedulesResponses, ListDatabasesData, ListDatabasesErrors, ListDatabasesResponses, ListDeploymentInstancesData, ListDeploymentInstancesErrors, ListDeploymentInstancesResponses, ListDeploymentsData, ListDeploymentsErrors, ListDeploymentsResponses, ListDeploymentVersionsData, ListDeploymentVersionsErrors, ListDeploymentVersionsResponses, ListDocgenFormatsData, ListDocgenFormatsErrors, ListDocgenFormatsResponses, ListDocgenTemplatesData, ListDocgenTemplatesErrors, ListDocgenTemplatesResponses, ListDocgenVersionsData, ListDocgenVersionsErrors, ListDocgenVersionsResponses, ListEmailTemplatesData, ListEmailTemplatesErrors, ListEmailTemplatesResponses, ListEventTopicsData, ListEventTopicsErrors, ListEventTopicsResponses, ListFunctionInvocationsData, ListFunctionInvocationsErrors, ListFunctionInvocationsResponses, ListFunctionsData, ListFunctionsErrors, ListFunctionsResponses, ListModelsData, ListModelsErrors, ListModelsResponses, ListObjectsData, ListObjectsErrors, ListObjectsResponses, ListRagDocumentsData, ListRagDocumentsErrors, ListRagDocumentsResponses, ListRegionsData, ListRegionsErrors, ListRegionsResponses, ListSubscriptionDeliveriesData, ListSubscriptionDeliveriesErrors, ListSubscriptionDeliveriesResponses, ListTopicEventsData, ListTopicEventsErrors, ListTopicEventsResponses, ListTopicSubscriptionsData, ListTopicSubscriptionsErrors, ListTopicSubscriptionsResponses, PresignObjectData, PresignObjectErrors, PresignObjectResponses, PreviewDocgenData, PreviewDocgenErrors, PreviewDocgenResponses, ProvisionDatabaseData, ProvisionDatabaseErrors, ProvisionDatabaseResponses, PublishEventData, PublishEventErrors, PublishEventResponses, PutObjectData, PutObjectErrors, PutObjectResponses, QueryRagData, QueryRagErrors, QueryRagResponses, RestartDeploymentData, RestartDeploymentErrors, RestartDeploymentResponses, RestoreDatabaseData, RestoreDatabaseErrors, RestoreDatabaseResponses, ReviseDocgenData, ReviseDocgenErrors, ReviseDocgenResponses, RollbackDeploymentData, RollbackDeploymentErrors, RollbackDeploymentResponses, RunDeepResearchData, RunDeepResearchErrors, RunDeepResearchResponses, RunResearchData, RunResearchErrors, RunResearchResponses, SandboxCreateData, SandboxCreateErrors, SandboxCreateResponses, SandboxDeleteData, SandboxDeleteErrors, SandboxDeleteResponses, SandboxExtendData, SandboxExtendErrors, SandboxExtendResponses, SandboxGetData, SandboxGetErrors, SandboxGetResponses, SandboxListData, SandboxListErrors, SandboxListResponses, SandboxReadFileData, SandboxReadFileErrors, SandboxReadFileResponses, SandboxRunCommandData, SandboxRunCommandErrors, SandboxRunCommandResponses, SandboxSnapshotData, SandboxSnapshotErrors, SandboxWriteFilesData, SandboxWriteFilesErrors, SandboxWriteFilesResponses, ScaleDeploymentData, ScaleDeploymentErrors, ScaleDeploymentResponses, SearchResearchData, SearchResearchErrors, SearchResearchResponses, SendRawEmailData, SendRawEmailErrors, SendRawEmailResponses, SendTransactionalEmailData, SendTransactionalEmailErrors, SendTransactionalEmailResponses, StreamChatCompletionData, StreamChatCompletionErrors, StreamChatCompletionResponses, SummarizeTextData, SummarizeTextErrors, SummarizeTextResponses, TextVectorSearchData, TextVectorSearchErrors, TextVectorSearchResponses, TranscribeAudioData, TranscribeAudioErrors, TranscribeAudioResponses, TranslateTextData, TranslateTextErrors, TranslateTextResponses, TriggerCronScheduleData, TriggerCronScheduleErrors, TriggerCronScheduleResponses, UpdateCronScheduleData, UpdateCronScheduleErrors, UpdateCronScheduleResponses, UpdateEmailTemplateData, UpdateEmailTemplateErrors, UpdateEmailTemplateResponses, UpdateFunctionData, UpdateFunctionErrors, UpdateFunctionResponses, UploadRagDocumentData, UploadRagDocumentErrors, UploadRagDocumentResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,393 +17,6 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
-
-/**
- * Detect database anomalies.
- *
- * Analyzes recent activity and returns a report of detected database anomalies.
- */
-export const detectAnomalies = <ThrowOnError extends boolean = false>(options?: Options<DetectAnomaliesData, ThrowOnError>): RequestResult<DetectAnomaliesResponses, DetectAnomaliesErrors, ThrowOnError> => (options?.client ?? client).post<DetectAnomaliesResponses, DetectAnomaliesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/anomalies',
-    ...options
-});
-
-/**
- * Decrypt data.
- *
- * Decrypts the supplied ciphertext and returns the plaintext.
- */
-export const decryptData = <ThrowOnError extends boolean = false>(options?: Options<DecryptDataData, ThrowOnError>): RequestResult<DecryptDataResponses, DecryptDataErrors, ThrowOnError> => (options?.client ?? client).post<DecryptDataResponses, DecryptDataErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/encryption/decrypt',
-    ...options
-});
-
-/**
- * Encrypt data.
- *
- * Encrypts the supplied plaintext and returns the ciphertext.
- */
-export const encryptData = <ThrowOnError extends boolean = false>(options?: Options<EncryptDataData, ThrowOnError>): RequestResult<EncryptDataResponses, EncryptDataErrors, ThrowOnError> => (options?.client ?? client).post<EncryptDataResponses, EncryptDataErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/encryption/encrypt',
-    ...options
-});
-
-/**
- * Rotate the encryption key.
- *
- * Rotates the tenant's encryption key.
- */
-export const rotateEncryptionKey = <ThrowOnError extends boolean = false>(options?: Options<RotateEncryptionKeyData, ThrowOnError>): RequestResult<RotateEncryptionKeyResponses, RotateEncryptionKeyErrors, ThrowOnError> => (options?.client ?? client).post<RotateEncryptionKeyResponses, RotateEncryptionKeyErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/encryption/rotate-key',
-    ...options
-});
-
-/**
- * List MCP tools.
- *
- * Returns the MCP tool definitions available to the caller.
- */
-export const listMcpTools = <ThrowOnError extends boolean = false>(options?: Options<ListMcpToolsData, ThrowOnError>): RequestResult<ListMcpToolsResponses, ListMcpToolsErrors, ThrowOnError> => (options?.client ?? client).get<ListMcpToolsResponses, ListMcpToolsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/mcp',
-    ...options
-});
-
-/**
- * Call an MCP tool.
- *
- * Invokes an MCP tool and returns its result.
- */
-export const callMcpTool = <ThrowOnError extends boolean = false>(options?: Options<CallMcpToolData, ThrowOnError>): RequestResult<CallMcpToolResponses, CallMcpToolErrors, ThrowOnError> => (options?.client ?? client).post<CallMcpToolResponses, CallMcpToolErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/mcp/call',
-    ...options
-});
-
-/**
- * Translate natural language to SQL.
- *
- * Generates a SQL statement from a natural-language description of the desired query.
- */
-export const naturalLanguageToSql = <ThrowOnError extends boolean = false>(options?: Options<NaturalLanguageToSqlData, ThrowOnError>): RequestResult<NaturalLanguageToSqlResponses, NaturalLanguageToSqlErrors, ThrowOnError> => (options?.client ?? client).post<NaturalLanguageToSqlResponses, NaturalLanguageToSqlErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/nl-to-sql',
-    ...options
-});
-
-/**
- * Get query optimization suggestions.
- *
- * Analyzes the tenant's database and returns indexing and query optimization suggestions.
- */
-export const optimizeQuery = <ThrowOnError extends boolean = false>(options?: Options<OptimizeQueryData, ThrowOnError>): RequestResult<OptimizeQueryResponses, OptimizeQueryErrors, ThrowOnError> => (options?.client ?? client).post<OptimizeQueryResponses, OptimizeQueryErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/optimize',
-    ...options
-});
-
-/**
- * List recent query logs.
- *
- * Returns recent query-log entries for a tenant, newest first.
- */
-export const listQueryLogs = <ThrowOnError extends boolean = false>(options: Options<ListQueryLogsData, ThrowOnError>): RequestResult<ListQueryLogsResponses, ListQueryLogsErrors, ThrowOnError> => (options.client ?? client).get<ListQueryLogsResponses, ListQueryLogsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/query-logs/{tenant_id}',
-    ...options
-});
-
-/**
- * Get scaling suggestions.
- *
- * Returns capacity and scaling recommendations for the tenant's database.
- */
-export const getScalingSuggestions = <ThrowOnError extends boolean = false>(options?: Options<GetScalingSuggestionsData, ThrowOnError>): RequestResult<GetScalingSuggestionsResponses, GetScalingSuggestionsErrors, ThrowOnError> => (options?.client ?? client).get<GetScalingSuggestionsResponses, GetScalingSuggestionsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/scaling',
-    ...options
-});
-
-/**
- * Get the database schema.
- *
- * Returns the tables, views, and types in the tenant's database.
- */
-export const getSchema = <ThrowOnError extends boolean = false>(options?: Options<GetSchemaData, ThrowOnError>): RequestResult<GetSchemaResponses, GetSchemaErrors, ThrowOnError> => (options?.client ?? client).get<GetSchemaResponses, GetSchemaErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/schema',
-    ...options
-});
-
-/**
- * Search schema columns.
- *
- * Returns columns across the schema matching an optional name search term.
- */
-export const searchSchemaColumns = <ThrowOnError extends boolean = false>(options?: Options<SearchSchemaColumnsData, ThrowOnError>): RequestResult<SearchSchemaColumnsResponses, SearchSchemaColumnsErrors, ThrowOnError> => (options?.client ?? client).get<SearchSchemaColumnsResponses, SearchSchemaColumnsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/schema/columns',
-    ...options
-});
-
-/**
- * Analyze PII columns.
- *
- * Returns columns flagged as likely personally identifiable information.
- */
-export const listPiiColumns = <ThrowOnError extends boolean = false>(options?: Options<ListPiiColumnsData, ThrowOnError>): RequestResult<ListPiiColumnsResponses, ListPiiColumnsErrors, ThrowOnError> => (options?.client ?? client).get<ListPiiColumnsResponses, ListPiiColumnsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/schema/pii',
-    ...options
-});
-
-/**
- * List schema relationships.
- *
- * Returns the foreign-key relationships between tables in the schema.
- */
-export const getSchemaRelationships = <ThrowOnError extends boolean = false>(options?: Options<GetSchemaRelationshipsData, ThrowOnError>): RequestResult<GetSchemaRelationshipsResponses, GetSchemaRelationshipsErrors, ThrowOnError> => (options?.client ?? client).get<GetSchemaRelationshipsResponses, GetSchemaRelationshipsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/schema/relationships',
-    ...options
-});
-
-/**
- * Get a table's schema.
- *
- * Returns the columns and types for a single table.
- */
-export const getTableSchema = <ThrowOnError extends boolean = false>(options: Options<GetTableSchemaData, ThrowOnError>): RequestResult<GetTableSchemaResponses, GetTableSchemaErrors, ThrowOnError> => (options.client ?? client).get<GetTableSchemaResponses, GetTableSchemaErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/schema/table/{name}',
-    ...options
-});
-
-/**
- * Get service status.
- *
- * Returns the operational status of Scalix Cloud services.
- */
-export const getServicesStatus = <ThrowOnError extends boolean = false>(options?: Options<GetServicesStatusData, ThrowOnError>): RequestResult<GetServicesStatusResponses, GetServicesStatusErrors, ThrowOnError> => (options?.client ?? client).get<GetServicesStatusResponses, GetServicesStatusErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/services',
-    ...options
-});
-
-/**
- * Execute a SQL query.
- *
- * Runs a parameterized SQL statement against the tenant's database and returns the result set.
- */
-export const executeSql = <ThrowOnError extends boolean = false>(options: Options<ExecuteSqlData, ThrowOnError>): RequestResult<ExecuteSqlResponses, ExecuteSqlErrors, ThrowOnError> => (options.client ?? client).post<ExecuteSqlResponses, ExecuteSqlErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sql',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Execute a batch of SQL queries.
- *
- * Runs multiple SQL statements in one request; each query executes independently and returns its own result set.
- */
-export const batchSql = <ThrowOnError extends boolean = false>(options: Options<BatchSqlData, ThrowOnError>): RequestResult<BatchSqlResponses, BatchSqlErrors, ThrowOnError> => (options.client ?? client).post<BatchSqlResponses, BatchSqlErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/sql/batch',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Register a migration.
- *
- * Registers a database migration for a tenant.
- */
-export const registerMigration = <ThrowOnError extends boolean = false>(options: Options<RegisterMigrationData, ThrowOnError>): RequestResult<RegisterMigrationResponses, RegisterMigrationErrors, ThrowOnError> => (options.client ?? client).post<RegisterMigrationResponses, RegisterMigrationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/migrations',
-    ...options
-});
-
-/**
- * Get the migration plan.
- *
- * Returns the pending migrations for a tenant.
- */
-export const getMigrationPlan = <ThrowOnError extends boolean = false>(options: Options<GetMigrationPlanData, ThrowOnError>): RequestResult<GetMigrationPlanResponses, GetMigrationPlanErrors, ThrowOnError> => (options.client ?? client).get<GetMigrationPlanResponses, GetMigrationPlanErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/migrations/plan',
-    ...options
-});
-
-/**
- * Restore to a point in time.
- *
- * Initiates a point-in-time restore of a tenant's database.
- */
-export const restorePitr = <ThrowOnError extends boolean = false>(options: Options<RestorePitrData, ThrowOnError>): RequestResult<RestorePitrResponses, RestorePitrErrors, ThrowOnError> => (options.client ?? client).post<RestorePitrResponses, RestorePitrErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/pitr/restore',
-    ...options
-});
-
-/**
- * Create a realtime subscription.
- *
- * Creates a realtime subscription for a tenant.
- */
-export const subscribeRealtime = <ThrowOnError extends boolean = false>(options: Options<SubscribeRealtimeData, ThrowOnError>): RequestResult<SubscribeRealtimeResponses, SubscribeRealtimeErrors, ThrowOnError> => (options.client ?? client).post<SubscribeRealtimeResponses, SubscribeRealtimeErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/realtime/subscribe',
-    ...options
-});
-
-/**
- * Open a realtime WebSocket.
- *
- * Upgrades the connection to a realtime WebSocket stream for a tenant.
- */
-export const realtimeWebsocket = <ThrowOnError extends boolean = false>(options: Options<RealtimeWebsocketData, ThrowOnError>): RequestResult<unknown, RealtimeWebsocketErrors, ThrowOnError> => (options.client ?? client).get<unknown, RealtimeWebsocketErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/realtime/ws',
-    ...options
-});
-
-/**
- * Batch upsert vectors.
- *
- * Inserts or updates many vectors in a collection in a single request
- * (one multi-row write). Returns the number of vectors upserted.
- */
-export const batchUpsertVectors = <ThrowOnError extends boolean = false>(options: Options<BatchUpsertVectorsData, ThrowOnError>): RequestResult<BatchUpsertVectorsResponses, BatchUpsertVectorsErrors, ThrowOnError> => (options.client ?? client).post<BatchUpsertVectorsResponses, BatchUpsertVectorsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/vectors/batch/upsert',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List vector collections.
- *
- * Returns the vector collections for a tenant.
- */
-export const listVectorCollections = <ThrowOnError extends boolean = false>(options: Options<ListVectorCollectionsData, ThrowOnError>): RequestResult<ListVectorCollectionsResponses, ListVectorCollectionsErrors, ThrowOnError> => (options.client ?? client).get<ListVectorCollectionsResponses, ListVectorCollectionsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/vectors/collections',
-    ...options
-});
-
-/**
- * Create a vector collection.
- *
- * Creates a new vector collection for a tenant.
- */
-export const createVectorCollection = <ThrowOnError extends boolean = false>(options: Options<CreateVectorCollectionData, ThrowOnError>): RequestResult<CreateVectorCollectionResponses, CreateVectorCollectionErrors, ThrowOnError> => (options.client ?? client).post<CreateVectorCollectionResponses, CreateVectorCollectionErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/vectors/collections',
-    ...options
-});
-
-/**
- * Search vectors.
- *
- * Runs a nearest-neighbour vector search and returns scored matches.
- */
-export const searchVectors = <ThrowOnError extends boolean = false>(options: Options<SearchVectorsData, ThrowOnError>): RequestResult<SearchVectorsResponses, SearchVectorsErrors, ThrowOnError> => (options.client ?? client).post<SearchVectorsResponses, SearchVectorsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/vectors/search',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Upsert vectors.
- *
- * Inserts or updates a batch of vectors in a collection.
- */
-export const upsertVectors = <ThrowOnError extends boolean = false>(options: Options<UpsertVectorsData, ThrowOnError>): RequestResult<UpsertVectorsResponses, UpsertVectorsErrors, ThrowOnError> => (options.client ?? client).post<UpsertVectorsResponses, UpsertVectorsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/vectors/upsert',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List webhooks.
- *
- * Returns the registered webhook endpoints for a tenant.
- */
-export const listWebhooks = <ThrowOnError extends boolean = false>(options: Options<ListWebhooksData, ThrowOnError>): RequestResult<ListWebhooksResponses, ListWebhooksErrors, ThrowOnError> => (options.client ?? client).get<ListWebhooksResponses, ListWebhooksErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/webhooks',
-    ...options
-});
-
-/**
- * Register a webhook.
- *
- * Registers a webhook endpoint for a set of event types.
- */
-export const registerWebhook = <ThrowOnError extends boolean = false>(options: Options<RegisterWebhookData, ThrowOnError>): RequestResult<RegisterWebhookResponses, RegisterWebhookErrors, ThrowOnError> => (options.client ?? client).post<RegisterWebhookResponses, RegisterWebhookErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tenants/{tenant_id}/webhooks',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get usage summary.
- *
- * Returns the caller's aggregate usage summary.
- */
-export const getUsageSummary = <ThrowOnError extends boolean = false>(options?: Options<GetUsageSummaryData, ThrowOnError>): RequestResult<GetUsageSummaryResponses, GetUsageSummaryErrors, ThrowOnError> => (options?.client ?? client).get<GetUsageSummaryResponses, GetUsageSummaryErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/usage',
-    ...options
-});
-
-/**
- * Liveness probe.
- *
- * Returns 200 while the gateway process is alive.
- */
-export const healthz = <ThrowOnError extends boolean = false>(options?: Options<HealthzData, ThrowOnError>): RequestResult<HealthzResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthzResponses, unknown, ThrowOnError>({ url: '/healthz', ...options });
-
-/**
- * Get the OpenAPI spec.
- *
- * Returns this OpenAPI specification document.
- */
-export const getOpenapiSpec = <ThrowOnError extends boolean = false>(options?: Options<GetOpenapiSpecData, ThrowOnError>): RequestResult<GetOpenapiSpecResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetOpenapiSpecResponses, unknown, ThrowOnError>({ url: '/openapi.json', ...options });
-
-/**
- * Readiness probe.
- *
- * Returns 200 when the gateway is ready to serve traffic.
- */
-export const readyz = <ThrowOnError extends boolean = false>(options?: Options<ReadyzData, ThrowOnError>): RequestResult<ReadyzResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ReadyzResponses, unknown, ThrowOnError>({ url: '/readyz', ...options });
 
 /**
  * Generate speech.
@@ -840,494 +453,6 @@ export const textVectorSearch = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * Sign in anonymously.
- *
- * Creates an anonymous end-user account and returns auth tokens; the account
- * can later be linked to a real identity via identity linking.
- */
-export const signUpAnonymous = <ThrowOnError extends boolean = false>(options?: Options<SignUpAnonymousData, ThrowOnError>): RequestResult<SignUpAnonymousResponses, SignUpAnonymousErrors, ThrowOnError> => (options?.client ?? client).post<SignUpAnonymousResponses, SignUpAnonymousErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/anonymous',
-    ...options
-});
-
-/**
- * Link an identity.
- *
- * Links an additional identity (e.g. an OAuth provider or email/password) to
- * the authenticated user, including upgrading anonymous accounts.
- */
-export const linkIdentity = <ThrowOnError extends boolean = false>(options?: Options<LinkIdentityData, ThrowOnError>): RequestResult<LinkIdentityResponses, LinkIdentityErrors, ThrowOnError> => (options?.client ?? client).post<LinkIdentityResponses, LinkIdentityErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/identity/link',
-    ...options
-});
-
-/**
- * Log in.
- *
- * Authenticates an end user with email and password and returns auth tokens.
- */
-export const login = <ThrowOnError extends boolean = false>(options: Options<LoginData, ThrowOnError>): RequestResult<LoginResponses, LoginErrors, ThrowOnError> => (options.client ?? client).post<LoginResponses, LoginErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/login',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Log out.
- *
- * Invalidates the caller's current session/token.
- */
-export const logout = <ThrowOnError extends boolean = false>(options?: Options<LogoutData, ThrowOnError>): RequestResult<LogoutResponses, LogoutErrors, ThrowOnError> => (options?.client ?? client).post<LogoutResponses, LogoutErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/logout',
-    ...options
-});
-
-/**
- * Send a magic link.
- *
- * Emails the user a passwordless magic sign-in link.
- */
-export const sendMagicLink = <ThrowOnError extends boolean = false>(options?: Options<SendMagicLinkData, ThrowOnError>): RequestResult<SendMagicLinkResponses, SendMagicLinkErrors, ThrowOnError> => (options?.client ?? client).post<SendMagicLinkResponses, SendMagicLinkErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/magic-link',
-    ...options
-});
-
-/**
- * Verify a magic link.
- *
- * Exchanges the emailed magic-link token for Scalix auth tokens.
- */
-export const verifyMagicLink = <ThrowOnError extends boolean = false>(options?: Options<VerifyMagicLinkData, ThrowOnError>): RequestResult<VerifyMagicLinkResponses, VerifyMagicLinkErrors, ThrowOnError> => (options?.client ?? client).post<VerifyMagicLinkResponses, VerifyMagicLinkErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/magic-link/verify',
-    ...options
-});
-
-/**
- * List the user's organizations.
- *
- * Returns the organizations the authenticated end user belongs to.
- */
-export const listUserOrgs = <ThrowOnError extends boolean = false>(options?: Options<ListUserOrgsData, ThrowOnError>): RequestResult<ListUserOrgsResponses, ListUserOrgsErrors, ThrowOnError> => (options?.client ?? client).get<ListUserOrgsResponses, ListUserOrgsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/me/orgs',
-    ...options
-});
-
-/**
- * Complete an MFA challenge.
- *
- * Verifies a TOTP code against an enrolled factor during sign-in and returns
- * auth tokens.
- */
-export const challengeMfa = <ThrowOnError extends boolean = false>(options?: Options<ChallengeMfaData, ThrowOnError>): RequestResult<ChallengeMfaResponses, ChallengeMfaErrors, ThrowOnError> => (options?.client ?? client).post<ChallengeMfaResponses, ChallengeMfaErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/mfa/challenge',
-    ...options
-});
-
-/**
- * Enroll in MFA.
- *
- * Begins TOTP multi-factor enrollment and returns the secret and QR code.
- */
-export const enrollMfa = <ThrowOnError extends boolean = false>(options?: Options<EnrollMfaData, ThrowOnError>): RequestResult<EnrollMfaResponses, EnrollMfaErrors, ThrowOnError> => (options?.client ?? client).post<EnrollMfaResponses, EnrollMfaErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/mfa/enroll',
-    ...options
-});
-
-/**
- * List MFA factors.
- *
- * Returns the authenticated user's enrolled multi-factor authentication factors.
- */
-export const listMfaFactors = <ThrowOnError extends boolean = false>(options?: Options<ListMfaFactorsData, ThrowOnError>): RequestResult<ListMfaFactorsResponses, ListMfaFactorsErrors, ThrowOnError> => (options?.client ?? client).get<ListMfaFactorsResponses, ListMfaFactorsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/mfa/factors',
-    ...options
-});
-
-/**
- * Delete an MFA factor.
- *
- * Removes an enrolled multi-factor authentication factor.
- */
-export const deleteMfaFactor = <ThrowOnError extends boolean = false>(options: Options<DeleteMfaFactorData, ThrowOnError>): RequestResult<DeleteMfaFactorResponses, DeleteMfaFactorErrors, ThrowOnError> => (options.client ?? client).delete<DeleteMfaFactorResponses, DeleteMfaFactorErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/mfa/factors/{id}',
-    ...options
-});
-
-/**
- * Verify MFA.
- *
- * Verifies a TOTP code to complete multi-factor enrollment or a challenge.
- */
-export const verifyMfa = <ThrowOnError extends boolean = false>(options?: Options<VerifyMfaData, ThrowOnError>): RequestResult<VerifyMfaResponses, VerifyMfaErrors, ThrowOnError> => (options?.client ?? client).post<VerifyMfaResponses, VerifyMfaErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/mfa/verify',
-    ...options
-});
-
-/**
- * Start OAuth authorization.
- *
- * Returns the provider authorization URL to begin an OAuth sign-in flow.
- */
-export const authorizeOauth = <ThrowOnError extends boolean = false>(options?: Options<AuthorizeOauthData, ThrowOnError>): RequestResult<AuthorizeOauthResponses, AuthorizeOauthErrors, ThrowOnError> => (options?.client ?? client).post<AuthorizeOauthResponses, AuthorizeOauthErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/oauth/authorize',
-    ...options
-});
-
-/**
- * Complete OAuth sign-in.
- *
- * Exchanges the provider OAuth callback for Scalix auth tokens.
- */
-export const oauthCallback = <ThrowOnError extends boolean = false>(options?: Options<OauthCallbackData, ThrowOnError>): RequestResult<OauthCallbackResponses, OauthCallbackErrors, ThrowOnError> => (options?.client ?? client).post<OauthCallbackResponses, OauthCallbackErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/oauth/callback',
-    ...options
-});
-
-/**
- * Send a one-time passcode.
- *
- * Sends the user a one-time passcode for passwordless sign-in.
- */
-export const sendOtp = <ThrowOnError extends boolean = false>(options?: Options<SendOtpData, ThrowOnError>): RequestResult<SendOtpResponses, SendOtpErrors, ThrowOnError> => (options?.client ?? client).post<SendOtpResponses, SendOtpErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/otp',
-    ...options
-});
-
-/**
- * Verify a one-time passcode.
- *
- * Exchanges the phone number and OTP code for Scalix auth tokens.
- */
-export const verifyOtp = <ThrowOnError extends boolean = false>(options?: Options<VerifyOtpData, ThrowOnError>): RequestResult<VerifyOtpResponses, VerifyOtpErrors, ThrowOnError> => (options?.client ?? client).post<VerifyOtpResponses, VerifyOtpErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/otp/verify',
-    ...options
-});
-
-/**
- * Request a password reset.
- *
- * Emails the user a password-recovery link.
- */
-export const requestPasswordReset = <ThrowOnError extends boolean = false>(options?: Options<RequestPasswordResetData, ThrowOnError>): RequestResult<RequestPasswordResetResponses, RequestPasswordResetErrors, ThrowOnError> => (options?.client ?? client).post<RequestPasswordResetResponses, RequestPasswordResetErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/recover',
-    ...options
-});
-
-/**
- * Reset the password.
- *
- * Sets a new password using a recovery token.
- */
-export const resetPassword = <ThrowOnError extends boolean = false>(options?: Options<ResetPasswordData, ThrowOnError>): RequestResult<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError> => (options?.client ?? client).put<ResetPasswordResponses, ResetPasswordErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/recover/reset',
-    ...options
-});
-
-/**
- * Refresh auth tokens.
- *
- * Exchanges a refresh token for a new access/refresh token pair.
- */
-export const refreshToken = <ThrowOnError extends boolean = false>(options?: Options<RefreshTokenData, ThrowOnError>): RequestResult<RefreshTokenResponses, RefreshTokenErrors, ThrowOnError> => (options?.client ?? client).post<RefreshTokenResponses, RefreshTokenErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/refresh',
-    ...options
-});
-
-/**
- * Resend the verification email.
- *
- * Sends the email-verification message again.
- */
-export const resendVerification = <ThrowOnError extends boolean = false>(options?: Options<ResendVerificationData, ThrowOnError>): RequestResult<ResendVerificationResponses, ResendVerificationErrors, ThrowOnError> => (options?.client ?? client).post<ResendVerificationResponses, ResendVerificationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/resend-verification',
-    ...options
-});
-
-/**
- * List sessions.
- *
- * Returns the authenticated user's active sessions.
- */
-export const listSessions = <ThrowOnError extends boolean = false>(options?: Options<ListSessionsData, ThrowOnError>): RequestResult<ListSessionsResponses, ListSessionsErrors, ThrowOnError> => (options?.client ?? client).get<ListSessionsResponses, ListSessionsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/sessions',
-    ...options
-});
-
-/**
- * Revoke a session.
- *
- * Terminates one of the authenticated user's sessions.
- */
-export const revokeSession = <ThrowOnError extends boolean = false>(options: Options<RevokeSessionData, ThrowOnError>): RequestResult<RevokeSessionResponses, RevokeSessionErrors, ThrowOnError> => (options.client ?? client).delete<RevokeSessionResponses, RevokeSessionErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/sessions/{id}',
-    ...options
-});
-
-/**
- * Sign up a new user.
- *
- * Creates a new end-user account and returns auth tokens plus the created user.
- */
-export const signUp = <ThrowOnError extends boolean = false>(options: Options<SignUpData, ThrowOnError>): RequestResult<SignUpResponses, SignUpErrors, ThrowOnError> => (options.client ?? client).post<SignUpResponses, SignUpErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/signup',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get the current user.
- *
- * Returns the authenticated end user's profile.
- */
-export const getAuthUser = <ThrowOnError extends boolean = false>(options?: Options<GetAuthUserData, ThrowOnError>): RequestResult<GetAuthUserResponses, GetAuthUserErrors, ThrowOnError> => (options?.client ?? client).get<GetAuthUserResponses, GetAuthUserErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/user',
-    ...options
-});
-
-/**
- * Update the current user.
- *
- * Updates the authenticated end user's profile and returns the new record.
- */
-export const updateAuthUser = <ThrowOnError extends boolean = false>(options?: Options<UpdateAuthUserData, ThrowOnError>): RequestResult<UpdateAuthUserResponses, UpdateAuthUserErrors, ThrowOnError> => (options?.client ?? client).put<UpdateAuthUserResponses, UpdateAuthUserErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/user',
-    ...options
-});
-
-/**
- * List consent records.
- *
- * Returns the authenticated user's consent audit trail.
- */
-export const listAuthUserConsent = <ThrowOnError extends boolean = false>(options?: Options<ListAuthUserConsentData, ThrowOnError>): RequestResult<ListAuthUserConsentResponses, ListAuthUserConsentErrors, ThrowOnError> => (options?.client ?? client).get<ListAuthUserConsentResponses, ListAuthUserConsentErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/user/consent',
-    ...options
-});
-
-/**
- * Record a consent decision.
- *
- * Records a single GDPR consent decision for the authenticated user.
- */
-export const recordAuthUserConsent = <ThrowOnError extends boolean = false>(options: Options<RecordAuthUserConsentData, ThrowOnError>): RequestResult<RecordAuthUserConsentResponses, RecordAuthUserConsentErrors, ThrowOnError> => (options.client ?? client).post<RecordAuthUserConsentResponses, RecordAuthUserConsentErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/user/consent',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Export user data.
- *
- * Returns a complete export of the authenticated user's data (GDPR portability).
- */
-export const exportAuthUser = <ThrowOnError extends boolean = false>(options?: Options<ExportAuthUserData, ThrowOnError>): RequestResult<ExportAuthUserResponses, ExportAuthUserErrors, ThrowOnError> => (options?.client ?? client).get<ExportAuthUserResponses, ExportAuthUserErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/user/export',
-    ...options
-});
-
-/**
- * Verify an email address.
- *
- * Confirms the user's email address using the emailed verification token.
- */
-export const verifyEmail = <ThrowOnError extends boolean = false>(options?: Options<VerifyEmailData, ThrowOnError>): RequestResult<VerifyEmailResponses, VerifyEmailErrors, ThrowOnError> => (options?.client ?? client).post<VerifyEmailResponses, VerifyEmailErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/auth/verify',
-    ...options
-});
-
-/**
- * List builds.
- *
- * Returns the builds for the caller's project.
- */
-export const listBuilds = <ThrowOnError extends boolean = false>(options?: Options<ListBuildsData, ThrowOnError>): RequestResult<ListBuildsResponses, ListBuildsErrors, ThrowOnError> => (options?.client ?? client).get<ListBuildsResponses, ListBuildsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/build',
-    ...options
-});
-
-/**
- * Start a build.
- *
- * Starts a container image build and returns the build record.
- */
-export const createBuild = <ThrowOnError extends boolean = false>(options: Options<CreateBuildData, ThrowOnError>): RequestResult<CreateBuildResponses, CreateBuildErrors, ThrowOnError> => (options.client ?? client).post<CreateBuildResponses, CreateBuildErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/build',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get a build.
- *
- * Returns a single build by id.
- */
-export const getBuild = <ThrowOnError extends boolean = false>(options: Options<GetBuildData, ThrowOnError>): RequestResult<GetBuildResponses, GetBuildErrors, ThrowOnError> => (options.client ?? client).get<GetBuildResponses, GetBuildErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/build/{id}',
-    ...options
-});
-
-/**
- * Cancel a build.
- *
- * Cancels an in-progress build.
- */
-export const cancelBuild = <ThrowOnError extends boolean = false>(options: Options<CancelBuildData, ThrowOnError>): RequestResult<CancelBuildResponses, CancelBuildErrors, ThrowOnError> => (options.client ?? client).post<CancelBuildResponses, CancelBuildErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/build/{id}/cancel',
-    ...options
-});
-
-/**
- * Get build logs.
- *
- * Returns log output for a build.
- */
-export const getBuildLogs = <ThrowOnError extends boolean = false>(options: Options<GetBuildLogsData, ThrowOnError>): RequestResult<GetBuildLogsResponses, GetBuildLogsErrors, ThrowOnError> => (options.client ?? client).get<GetBuildLogsResponses, GetBuildLogsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/build/{id}/logs',
-    ...options
-});
-
-/**
- * Query the audit log.
- *
- * Returns audit events for the caller's tenant, filterable by action and time
- * range. The tenant scope is always taken from the token, never the query.
- */
-export const queryAuditLog = <ThrowOnError extends boolean = false>(options?: Options<QueryAuditLogData, ThrowOnError>): RequestResult<QueryAuditLogResponses, QueryAuditLogErrors, ThrowOnError> => (options?.client ?? client).get<QueryAuditLogResponses, QueryAuditLogErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/audit',
-    ...options
-});
-
-/**
- * Export the audit log.
- *
- * Returns the full audit trail for the caller's tenant for compliance export
- * (JSON by default, CSV with `?format=csv`).
- */
-export const exportAuditLog = <ThrowOnError extends boolean = false>(options?: Options<ExportAuditLogData, ThrowOnError>): RequestResult<ExportAuditLogResponses, ExportAuditLogErrors, ThrowOnError> => (options?.client ?? client).get<ExportAuditLogResponses, ExportAuditLogErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/audit/export',
-    ...options
-});
-
-/**
- * List GDPR requests.
- *
- * Returns the data-subject requests for the caller's tenant.
- */
-export const listGdprRequests = <ThrowOnError extends boolean = false>(options?: Options<ListGdprRequestsData, ThrowOnError>): RequestResult<ListGdprRequestsResponses, ListGdprRequestsErrors, ThrowOnError> => (options?.client ?? client).get<ListGdprRequestsResponses, ListGdprRequestsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/gdpr/requests',
-    ...options
-});
-
-/**
- * Create a GDPR request.
- *
- * Files a GDPR data-subject request (access / erasure / rectification). This is
- * intake only: the request is persisted with status `pending`; export and
- * erasure are fulfilled out of band.
- */
-export const createGdprRequest = <ThrowOnError extends boolean = false>(options: Options<CreateGdprRequestData, ThrowOnError>): RequestResult<CreateGdprRequestResponses, CreateGdprRequestErrors, ThrowOnError> => (options.client ?? client).post<CreateGdprRequestResponses, CreateGdprRequestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/gdpr/requests',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get a GDPR request.
- *
- * Returns a single GDPR data-subject request by id.
- */
-export const getGdprRequest = <ThrowOnError extends boolean = false>(options: Options<GetGdprRequestData, ThrowOnError>): RequestResult<GetGdprRequestResponses, GetGdprRequestErrors, ThrowOnError> => (options.client ?? client).get<GetGdprRequestResponses, GetGdprRequestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/gdpr/requests/{id}',
-    ...options
-});
-
-/**
- * Advance a GDPR data-subject request through its lifecycle.
- *
- * SEC-1: the DSR flow was intake-only — requests sat `pending` forever with no
- * way to fulfill them, while the compliance status implied a working workflow.
- * A data-protection officer (compliance:write) now moves each request through
- * pending → in_progress → completed/rejected; terminal states stamp
- * `completed_at`, giving an auditable fulfillment record within the GDPR Art.
- * 12(3) one-month window. Tenant-scoped.
- */
-export const updateGdprRequestStatus = <ThrowOnError extends boolean = false>(options: Options<UpdateGdprRequestStatusData, ThrowOnError>): RequestResult<UpdateGdprRequestStatusResponses, UpdateGdprRequestStatusErrors, ThrowOnError> => (options.client ?? client).post<UpdateGdprRequestStatusResponses, UpdateGdprRequestStatusErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/gdpr/requests/{id}/status',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get compliance status.
- *
- * Runs the compliance checks (encryption, audit, access controls) and returns
- * each check's result plus an overall score.
- */
-export const getComplianceStatus = <ThrowOnError extends boolean = false>(options?: Options<GetComplianceStatusData, ThrowOnError>): RequestResult<GetComplianceStatusResponses, GetComplianceStatusErrors, ThrowOnError> => (options?.client ?? client).get<GetComplianceStatusResponses, GetComplianceStatusErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/compliance/status',
-    ...options
-});
-
-/**
  * List deployments.
  *
  * Returns all compute deployments for the caller's project.
@@ -1450,6 +575,150 @@ export const listDeploymentVersions = <ThrowOnError extends boolean = false>(opt
 });
 
 /**
+ * List your Computers.
+ */
+export const computerList = <ThrowOnError extends boolean = false>(options?: Options<ComputerListData, ThrowOnError>): RequestResult<ComputerListResponses, ComputerListErrors, ThrowOnError> => (options?.client ?? client).get<ComputerListResponses, ComputerListErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers',
+    ...options
+});
+
+/**
+ * Create a Computer.
+ *
+ * Boots a persistent Linux machine and returns once it is provisioning. The
+ * root disk survives stop/start and is only reclaimed by DELETE. Billed per
+ * start, per vCPU-hour and GiB-hour (RAM is binary gigabytes, 1024 MiB) while
+ * running, and per GB-month of disk (decimal, bytes / 1e9)
+ * for as long as the Computer exists.
+ */
+export const computerCreate = <ThrowOnError extends boolean = false>(options: Options<ComputerCreateData, ThrowOnError>): RequestResult<ComputerCreateResponses, ComputerCreateErrors, ThrowOnError> => (options.client ?? client).post<ComputerCreateResponses, ComputerCreateErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get or create a Computer by name.
+ *
+ * Idempotent: the first call creates the machine (201), every identical
+ * repeat returns the existing one (200). Resource changes on a repeat are
+ * ignored — the existing machine wins. Use this instead of create when an
+ * agent may retry.
+ */
+export const computerGetOrCreateByName = <ThrowOnError extends boolean = false>(options: Options<ComputerGetOrCreateByNameData, ThrowOnError>): RequestResult<ComputerGetOrCreateByNameResponses, ComputerGetOrCreateByNameErrors, ThrowOnError> => (options.client ?? client).put<ComputerGetOrCreateByNameResponses, ComputerGetOrCreateByNameErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/by-name/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a Computer.
+ *
+ * The only operation that reclaims the root disk. Irreversible — stop the
+ * Computer instead if you want the files back later.
+ */
+export const computerDelete = <ThrowOnError extends boolean = false>(options: Options<ComputerDeleteData, ThrowOnError>): RequestResult<ComputerDeleteResponses, ComputerDeleteErrors, ThrowOnError> => (options.client ?? client).delete<ComputerDeleteResponses, ComputerDeleteErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}',
+    ...options
+});
+
+/**
+ * Get one Computer.
+ */
+export const computerGet = <ThrowOnError extends boolean = false>(options: Options<ComputerGetData, ThrowOnError>): RequestResult<ComputerGetResponses, ComputerGetErrors, ThrowOnError> => (options.client ?? client).get<ComputerGetResponses, ComputerGetErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}',
+    ...options
+});
+
+/**
+ * Run a command inside a Computer.
+ */
+export const computerExec = <ThrowOnError extends boolean = false>(options: Options<ComputerExecData, ThrowOnError>): RequestResult<ComputerExecResponses, ComputerExecErrors, ThrowOnError> => (options.client ?? client).post<ComputerExecResponses, ComputerExecErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/exec',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Read one file out of a Computer.
+ */
+export const computerReadFile = <ThrowOnError extends boolean = false>(options: Options<ComputerReadFileData, ThrowOnError>): RequestResult<ComputerReadFileResponses, ComputerReadFileErrors, ThrowOnError> => (options.client ?? client).get<ComputerReadFileResponses, ComputerReadFileErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/files',
+    ...options
+});
+
+/**
+ * Write files into a Computer.
+ */
+export const computerWriteFiles = <ThrowOnError extends boolean = false>(options: Options<ComputerWriteFilesData, ThrowOnError>): RequestResult<ComputerWriteFilesResponses, ComputerWriteFilesErrors, ThrowOnError> => (options.client ?? client).put<ComputerWriteFilesResponses, ComputerWriteFilesErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/files',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Replace a Computer's authorised ssh keys.
+ *
+ * Sends the whole list every time, so removing a key is the same operation as
+ * adding one. On a RUNNING machine the change applies immediately — a
+ * revoked key stops working now, not at the next restart. On a stopped
+ * machine it is stored and delivered when it next boots.
+ */
+export const computerSetSshKeys = <ThrowOnError extends boolean = false>(options: Options<ComputerSetSshKeysData, ThrowOnError>): RequestResult<ComputerSetSshKeysResponses, ComputerSetSshKeysErrors, ThrowOnError> => (options.client ?? client).put<ComputerSetSshKeysResponses, ComputerSetSshKeysErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/ssh-keys',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start a stopped Computer.
+ *
+ * Boots the same disk on the same host and reclaims the same address.
+ */
+export const computerStart = <ThrowOnError extends boolean = false>(options: Options<ComputerStartData, ThrowOnError>): RequestResult<ComputerStartResponses, ComputerStartErrors, ThrowOnError> => (options.client ?? client).post<ComputerStartResponses, ComputerStartErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/start',
+    ...options
+});
+
+/**
+ * Stop a Computer.
+ *
+ * Halts the machine. The root disk and the network address are kept, so a
+ * later start comes back to the same files at the same address. Runtime
+ * billing stops; disk billing continues at the parked rate.
+ */
+export const computerStop = <ThrowOnError extends boolean = false>(options: Options<ComputerStopData, ThrowOnError>): RequestResult<ComputerStopResponses, ComputerStopErrors, ThrowOnError> => (options.client ?? client).post<ComputerStopResponses, ComputerStopErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/computers/{id}/stop',
+    ...options
+});
+
+/**
  * List cron schedules.
  *
  * Returns all scheduled jobs for the caller's project.
@@ -1535,26 +804,27 @@ export const triggerCronSchedule = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * List custom domains.
+ * List databases.
  *
- * Returns all custom domains attached to the caller's project, with their
- * verification and SSL status.
+ * Lists the project's databases. `include_deleted=true` also returns
+ * soft-deleted databases still inside the recovery grace window.
  */
-export const listDomains = <ThrowOnError extends boolean = false>(options?: Options<ListDomainsData, ThrowOnError>): RequestResult<ListDomainsResponses, ListDomainsErrors, ThrowOnError> => (options?.client ?? client).get<ListDomainsResponses, ListDomainsErrors, ThrowOnError>({
+export const listDatabases = <ThrowOnError extends boolean = false>(options?: Options<ListDatabasesData, ThrowOnError>): RequestResult<ListDatabasesResponses, ListDatabasesErrors, ThrowOnError> => (options?.client ?? client).get<ListDatabasesResponses, ListDatabasesErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains',
+    url: '/v1/databases',
     ...options
 });
 
 /**
- * Add a custom domain.
+ * Create a database.
  *
- * Registers a custom domain for the caller's project and returns the created
- * record plus the DNS records (CNAME + TXT) needed to verify and serve it.
+ * Creates a ScalixNova database in the project on the requested PostgreSQL
+ * major version (16 default, 17, or 18). The version is fixed at creation;
+ * branches and point-in-time restores keep it.
  */
-export const addDomain = <ThrowOnError extends boolean = false>(options: Options<AddDomainData, ThrowOnError>): RequestResult<AddDomainResponses, AddDomainErrors, ThrowOnError> => (options.client ?? client).post<AddDomainResponses, AddDomainErrors, ThrowOnError>({
+export const createDatabase = <ThrowOnError extends boolean = false>(options: Options<CreateDatabaseData, ThrowOnError>): RequestResult<CreateDatabaseResponses, CreateDatabaseErrors, ThrowOnError> => (options.client ?? client).post<CreateDatabaseResponses, CreateDatabaseErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains',
+    url: '/v1/databases',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1563,72 +833,62 @@ export const addDomain = <ThrowOnError extends boolean = false>(options: Options
 });
 
 /**
- * Remove a custom domain.
+ * Get or create the project's default database.
  *
- * Detaches a custom domain from the caller's project and deletes its record.
+ * Idempotent: returns the project's default database connection info,
+ * creating the database (on the default PostgreSQL version) if none exists.
  */
-export const deleteDomain = <ThrowOnError extends boolean = false>(options: Options<DeleteDomainData, ThrowOnError>): RequestResult<DeleteDomainResponses, DeleteDomainErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDomainResponses, DeleteDomainErrors, ThrowOnError>({
+export const provisionDatabase = <ThrowOnError extends boolean = false>(options?: Options<ProvisionDatabaseData, ThrowOnError>): RequestResult<ProvisionDatabaseResponses, ProvisionDatabaseErrors, ThrowOnError> => (options?.client ?? client).post<ProvisionDatabaseResponses, ProvisionDatabaseErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains/{id}',
+    url: '/v1/databases/provision',
     ...options
 });
 
 /**
- * Get a custom domain.
+ * Delete a database.
  *
- * Returns a single custom domain by id, scoped to the caller's project.
+ * Soft-deletes the database: it is hidden from listings and restorable via
+ * `POST /v1/databases/{id}/restore` until the grace window ends, after which
+ * it is purged permanently.
  */
-export const getDomain = <ThrowOnError extends boolean = false>(options: Options<GetDomainData, ThrowOnError>): RequestResult<GetDomainResponses, GetDomainErrors, ThrowOnError> => (options.client ?? client).get<GetDomainResponses, GetDomainErrors, ThrowOnError>({
+export const deleteDatabase = <ThrowOnError extends boolean = false>(options: Options<DeleteDatabaseData, ThrowOnError>): RequestResult<DeleteDatabaseResponses, DeleteDatabaseErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDatabaseResponses, DeleteDatabaseErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains/{id}',
+    url: '/v1/databases/{id}',
     ...options
 });
 
 /**
- * Provision SSL for a domain.
+ * Get a database.
  *
- * Starts background Let's Encrypt certificate issuance for a verified domain.
- * The domain must be active; automatic SSL must be configured on the deployment.
+ * Fetches one database by id, including its PostgreSQL version and isolation tier.
  */
-export const provisionDomainSsl = <ThrowOnError extends boolean = false>(options: Options<ProvisionDomainSslData, ThrowOnError>): RequestResult<ProvisionDomainSslResponses, ProvisionDomainSslErrors, ThrowOnError> => (options.client ?? client).post<ProvisionDomainSslResponses, ProvisionDomainSslErrors, ThrowOnError>({
+export const getDatabase = <ThrowOnError extends boolean = false>(options: Options<GetDatabaseData, ThrowOnError>): RequestResult<GetDatabaseResponses, GetDatabaseErrors, ThrowOnError> => (options.client ?? client).get<GetDatabaseResponses, GetDatabaseErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains/{id}/ssl',
+    url: '/v1/databases/{id}',
     ...options
 });
 
 /**
- * Verify a custom domain.
+ * Restore a soft-deleted database.
  *
- * Confirms — via a standard public DNS lookup, no provider credentials — that the
- * customer's domain points at our edge (its A records match `cname.<platform>`,
- * or a configured `SCALIX_EDGE_IP`). On success, marks the domain active. This is
- * the industry-standard "does it point at us" check (Vercel/Netlify/Render).
+ * Undoes a delete within the recovery grace window; the database returns to
+ * `active` with its data, version, and tier intact.
  */
-export const verifyDomain = <ThrowOnError extends boolean = false>(options: Options<VerifyDomainData, ThrowOnError>): RequestResult<VerifyDomainResponses, VerifyDomainErrors, ThrowOnError> => (options.client ?? client).post<VerifyDomainResponses, VerifyDomainErrors, ThrowOnError>({
+export const restoreDatabase = <ThrowOnError extends boolean = false>(options: Options<RestoreDatabaseData, ThrowOnError>): RequestResult<RestoreDatabaseResponses, RestoreDatabaseErrors, ThrowOnError> => (options.client ?? client).post<RestoreDatabaseResponses, RestoreDatabaseErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/domains/{id}/verify',
+    url: '/v1/databases/{id}/restore',
     ...options
 });
 
 /**
- * List environment variables.
+ * Send a raw email.
  *
- * Returns all project-level environment variables (secret values masked).
+ * Sends an HTML email without a stored template. Requires the `email:send`
+ * scope.
  */
-export const listEnvVars = <ThrowOnError extends boolean = false>(options?: Options<ListEnvVarsData, ThrowOnError>): RequestResult<ListEnvVarsResponses, ListEnvVarsErrors, ThrowOnError> => (options?.client ?? client).get<ListEnvVarsResponses, ListEnvVarsErrors, ThrowOnError>({
+export const sendRawEmail = <ThrowOnError extends boolean = false>(options: Options<SendRawEmailData, ThrowOnError>): RequestResult<SendRawEmailResponses, SendRawEmailErrors, ThrowOnError> => (options.client ?? client).post<SendRawEmailResponses, SendRawEmailErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/env',
-    ...options
-});
-
-/**
- * Set an environment variable.
- *
- * Creates or updates a single project-level environment variable.
- */
-export const setEnvVar = <ThrowOnError extends boolean = false>(options: Options<SetEnvVarData, ThrowOnError>): RequestResult<SetEnvVarResponses, SetEnvVarErrors, ThrowOnError> => (options.client ?? client).post<SetEnvVarResponses, SetEnvVarErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/env',
+    url: '/v1/email/send/raw',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1637,13 +897,14 @@ export const setEnvVar = <ThrowOnError extends boolean = false>(options: Options
 });
 
 /**
- * Bulk-import environment variables.
+ * Send a templated email.
  *
- * Imports many project-level environment variables in one request.
+ * Renders `template` with `data` and sends it to `to`. Requires the
+ * `email:send` scope.
  */
-export const bulkImportEnvVars = <ThrowOnError extends boolean = false>(options: Options<BulkImportEnvVarsData, ThrowOnError>): RequestResult<BulkImportEnvVarsResponses, BulkImportEnvVarsErrors, ThrowOnError> => (options.client ?? client).post<BulkImportEnvVarsResponses, BulkImportEnvVarsErrors, ThrowOnError>({
+export const sendTransactionalEmail = <ThrowOnError extends boolean = false>(options: Options<SendTransactionalEmailData, ThrowOnError>): RequestResult<SendTransactionalEmailResponses, SendTransactionalEmailErrors, ThrowOnError> => (options.client ?? client).post<SendTransactionalEmailResponses, SendTransactionalEmailErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/env/bulk',
+    url: '/v1/email/send/tx',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1652,14 +913,55 @@ export const bulkImportEnvVars = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * Delete an environment variable.
+ * List email templates.
  *
- * Removes a project-level environment variable by id.
+ * Returns the org's stored templates. Requires the `email:read` scope.
  */
-export const deleteEnvVar = <ThrowOnError extends boolean = false>(options: Options<DeleteEnvVarData, ThrowOnError>): RequestResult<DeleteEnvVarResponses, DeleteEnvVarErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEnvVarResponses, DeleteEnvVarErrors, ThrowOnError>({
+export const listEmailTemplates = <ThrowOnError extends boolean = false>(options?: Options<ListEmailTemplatesData, ThrowOnError>): RequestResult<ListEmailTemplatesResponses, ListEmailTemplatesErrors, ThrowOnError> => (options?.client ?? client).get<ListEmailTemplatesResponses, ListEmailTemplatesErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/env/{id}',
+    url: '/v1/email/templates',
     ...options
+});
+
+/**
+ * Create an email template.
+ *
+ * Stores a new template for the org. Requires the `email:write` scope.
+ */
+export const createEmailTemplate = <ThrowOnError extends boolean = false>(options: Options<CreateEmailTemplateData, ThrowOnError>): RequestResult<CreateEmailTemplateResponses, CreateEmailTemplateErrors, ThrowOnError> => (options.client ?? client).post<CreateEmailTemplateResponses, CreateEmailTemplateErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/email/templates',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete an email template.
+ *
+ * Removes a stored template. Requires the `email:write` scope.
+ */
+export const deleteEmailTemplate = <ThrowOnError extends boolean = false>(options: Options<DeleteEmailTemplateData, ThrowOnError>): RequestResult<DeleteEmailTemplateResponses, DeleteEmailTemplateErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEmailTemplateResponses, DeleteEmailTemplateErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/email/templates/{id}',
+    ...options
+});
+
+/**
+ * Update an email template.
+ *
+ * Replaces a stored template. Requires the `email:write` scope.
+ */
+export const updateEmailTemplate = <ThrowOnError extends boolean = false>(options: Options<UpdateEmailTemplateData, ThrowOnError>): RequestResult<UpdateEmailTemplateResponses, UpdateEmailTemplateErrors, ThrowOnError> => (options.client ?? client).put<UpdateEmailTemplateResponses, UpdateEmailTemplateErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/email/templates/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -1711,10 +1013,14 @@ export const listEventTopics = <ThrowOnError extends boolean = false>(options?: 
  *
  * Creates a new event-bus topic.
  */
-export const createEventTopic = <ThrowOnError extends boolean = false>(options?: Options<CreateEventTopicData, ThrowOnError>): RequestResult<CreateEventTopicResponses, CreateEventTopicErrors, ThrowOnError> => (options?.client ?? client).post<CreateEventTopicResponses, CreateEventTopicErrors, ThrowOnError>({
+export const createEventTopic = <ThrowOnError extends boolean = false>(options: Options<CreateEventTopicData, ThrowOnError>): RequestResult<CreateEventTopicResponses, CreateEventTopicErrors, ThrowOnError> => (options.client ?? client).post<CreateEventTopicResponses, CreateEventTopicErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/v1/events/topics',
-    ...options
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -1892,108 +1198,6 @@ export const getFunctionLogs = <ThrowOnError extends boolean = false>(options: O
 });
 
 /**
- * List source-control integrations.
- *
- * Returns all GitHub/GitLab/Bitbucket integrations attached to the caller's
- * project.
- */
-export const listIntegrations = <ThrowOnError extends boolean = false>(options?: Options<ListIntegrationsData, ThrowOnError>): RequestResult<ListIntegrationsResponses, ListIntegrationsErrors, ThrowOnError> => (options?.client ?? client).get<ListIntegrationsResponses, ListIntegrationsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations',
-    ...options
-});
-
-/**
- * Create a source-control integration.
- *
- * Attaches a Git provider repo to the caller's project and returns the created
- * integration plus the webhook URL and secret to configure on the provider.
- */
-export const createIntegration = <ThrowOnError extends boolean = false>(options: Options<CreateIntegrationData, ThrowOnError>): RequestResult<CreateIntegrationResponses, CreateIntegrationErrors, ThrowOnError> => (options.client ?? client).post<CreateIntegrationResponses, CreateIntegrationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List GitHub App installations.
- *
- * Returns the GitHub App installations registered to the caller's project.
- */
-export const listGithubInstallations = <ThrowOnError extends boolean = false>(options?: Options<ListGithubInstallationsData, ThrowOnError>): RequestResult<ListGithubInstallationsResponses, ListGithubInstallationsErrors, ThrowOnError> => (options?.client ?? client).get<ListGithubInstallationsResponses, ListGithubInstallationsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/github/installations',
-    ...options
-});
-
-/**
- * Mint an installation token.
- *
- * Returns a short-lived GitHub App installation access token for an
- * installation owned by the caller's project.
- */
-export const createGithubInstallationToken = <ThrowOnError extends boolean = false>(options: Options<CreateGithubInstallationTokenData, ThrowOnError>): RequestResult<CreateGithubInstallationTokenResponses, CreateGithubInstallationTokenErrors, ThrowOnError> => (options.client ?? client).post<CreateGithubInstallationTokenResponses, CreateGithubInstallationTokenErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/github/installations/{installation_id}/token',
-    ...options
-});
-
-/**
- * List accessible GitHub repos.
- *
- * Returns the repositories the project's GitHub App installations can access,
- * aggregated across all active installations.
- */
-export const listGithubRepos = <ThrowOnError extends boolean = false>(options?: Options<ListGithubReposData, ThrowOnError>): RequestResult<ListGithubReposResponses, ListGithubReposErrors, ThrowOnError> => (options?.client ?? client).get<ListGithubReposResponses, ListGithubReposErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/github/repos',
-    ...options
-});
-
-/**
- * Delete a source-control integration.
- *
- * Detaches a Git provider repo from the caller's project and deletes the
- * integration record.
- */
-export const deleteIntegration = <ThrowOnError extends boolean = false>(options: Options<DeleteIntegrationData, ThrowOnError>): RequestResult<DeleteIntegrationResponses, DeleteIntegrationErrors, ThrowOnError> => (options.client ?? client).delete<DeleteIntegrationResponses, DeleteIntegrationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/{id}',
-    ...options
-});
-
-/**
- * Get a source-control integration.
- *
- * Returns a single integration by id, scoped to the caller's project.
- */
-export const getIntegration = <ThrowOnError extends boolean = false>(options: Options<GetIntegrationData, ThrowOnError>): RequestResult<GetIntegrationResponses, GetIntegrationErrors, ThrowOnError> => (options.client ?? client).get<GetIntegrationResponses, GetIntegrationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/{id}',
-    ...options
-});
-
-/**
- * Update a source-control integration.
- *
- * Updates an integration's build/deploy settings (branch filter, auto-build,
- * auto-deploy, preview, status) and returns the updated record.
- */
-export const updateIntegration = <ThrowOnError extends boolean = false>(options: Options<UpdateIntegrationData, ThrowOnError>): RequestResult<UpdateIntegrationResponses, UpdateIntegrationErrors, ThrowOnError> => (options.client ?? client).put<UpdateIntegrationResponses, UpdateIntegrationErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/integrations/{id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
  * Delete keys.
  *
  * Removes one or more keys from the tenant's key-value store (batch delete).
@@ -2069,24 +1273,35 @@ export const kvSet = <ThrowOnError extends boolean = false>(options: Options<KvS
 });
 
 /**
- * List load balancers.
+ * List the live region catalog.
  *
- * Returns all load balancers belonging to the caller's project.
+ * Unauthenticated, read-only fleet topology: canonical region ids, status,
+ * datacenter metadata (location, jurisdictions, ingress facts, service
+ * capabilities) and aggregate node capacity. Backed by the `datacenters`
+ * registry — onboarding a region is a DB insert, not a code change.
  */
-export const listLoadBalancers = <ThrowOnError extends boolean = false>(options?: Options<ListLoadBalancersData, ThrowOnError>): RequestResult<ListLoadBalancersResponses, ListLoadBalancersErrors, ThrowOnError> => (options?.client ?? client).get<ListLoadBalancersResponses, ListLoadBalancersErrors, ThrowOnError>({
+export const listRegions = <ThrowOnError extends boolean = false>(options?: Options<ListRegionsData, ThrowOnError>): RequestResult<ListRegionsResponses, ListRegionsErrors, ThrowOnError> => (options?.client ?? client).get<ListRegionsResponses, ListRegionsErrors, ThrowOnError>({ url: '/v1/regions', ...options });
+
+/**
+ * List your sandboxes.
+ */
+export const sandboxList = <ThrowOnError extends boolean = false>(options?: Options<SandboxListData, ThrowOnError>): RequestResult<SandboxListResponses, SandboxListErrors, ThrowOnError> => (options?.client ?? client).get<SandboxListResponses, SandboxListErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb',
+    url: '/v1/sandboxes',
     ...options
 });
 
 /**
- * Create a load balancer.
+ * Create an ephemeral sandbox.
  *
- * Provisions a load balancer for the caller's project and returns its details.
+ * Boots an isolated microVM. Ephemeral sandboxes are disposable: they stop
+ * at their idle or hard timeout and nothing on the rootfs persists past
+ * stop. Compute is billed per vCPU-hour and GiB-hour of allocation while
+ * running.
  */
-export const createLoadBalancer = <ThrowOnError extends boolean = false>(options: Options<CreateLoadBalancerData, ThrowOnError>): RequestResult<CreateLoadBalancerResponses, CreateLoadBalancerErrors, ThrowOnError> => (options.client ?? client).post<CreateLoadBalancerResponses, CreateLoadBalancerErrors, ThrowOnError>({
+export const sandboxCreate = <ThrowOnError extends boolean = false>(options: Options<SandboxCreateData, ThrowOnError>): RequestResult<SandboxCreateResponses, SandboxCreateErrors, ThrowOnError> => (options.client ?? client).post<SandboxCreateResponses, SandboxCreateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb',
+    url: '/v1/sandboxes',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -2095,35 +1310,29 @@ export const createLoadBalancer = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * Delete a load balancer.
- *
- * Removes a load balancer and its backends by id.
+ * Delete a sandbox and tear down its microVM.
  */
-export const deleteLoadBalancer = <ThrowOnError extends boolean = false>(options: Options<DeleteLoadBalancerData, ThrowOnError>): RequestResult<DeleteLoadBalancerResponses, DeleteLoadBalancerErrors, ThrowOnError> => (options.client ?? client).delete<DeleteLoadBalancerResponses, DeleteLoadBalancerErrors, ThrowOnError>({
+export const sandboxDelete = <ThrowOnError extends boolean = false>(options: Options<SandboxDeleteData, ThrowOnError>): RequestResult<SandboxDeleteResponses, SandboxDeleteErrors, ThrowOnError> => (options.client ?? client).delete<SandboxDeleteResponses, SandboxDeleteErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb/{id}',
+    url: '/v1/sandboxes/{id}',
     ...options
 });
 
 /**
- * Get a load balancer.
- *
- * Returns a single load balancer by id.
+ * Get a sandbox by id.
  */
-export const getLoadBalancer = <ThrowOnError extends boolean = false>(options: Options<GetLoadBalancerData, ThrowOnError>): RequestResult<GetLoadBalancerResponses, GetLoadBalancerErrors, ThrowOnError> => (options.client ?? client).get<GetLoadBalancerResponses, GetLoadBalancerErrors, ThrowOnError>({
+export const sandboxGet = <ThrowOnError extends boolean = false>(options: Options<SandboxGetData, ThrowOnError>): RequestResult<SandboxGetResponses, SandboxGetErrors, ThrowOnError> => (options.client ?? client).get<SandboxGetResponses, SandboxGetErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb/{id}',
+    url: '/v1/sandboxes/{id}',
     ...options
 });
 
 /**
- * Add a backend to a load balancer.
- *
- * Registers a backend target on the load balancer and returns its details.
+ * Run a command inside a running sandbox (synchronous).
  */
-export const addLoadBalancerBackend = <ThrowOnError extends boolean = false>(options: Options<AddLoadBalancerBackendData, ThrowOnError>): RequestResult<AddLoadBalancerBackendResponses, AddLoadBalancerBackendErrors, ThrowOnError> => (options.client ?? client).post<AddLoadBalancerBackendResponses, AddLoadBalancerBackendErrors, ThrowOnError>({
+export const sandboxRunCommand = <ThrowOnError extends boolean = false>(options: Options<SandboxRunCommandData, ThrowOnError>): RequestResult<SandboxRunCommandResponses, SandboxRunCommandErrors, ThrowOnError> => (options.client ?? client).post<SandboxRunCommandResponses, SandboxRunCommandErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb/{id}/backends',
+    url: '/v1/sandboxes/{id}/commands',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -2132,124 +1341,11 @@ export const addLoadBalancerBackend = <ThrowOnError extends boolean = false>(opt
 });
 
 /**
- * Remove a backend from a load balancer.
- *
- * Deletes a backend target from the load balancer by id.
+ * Extend a sandbox's hard deadline.
  */
-export const removeLoadBalancerBackend = <ThrowOnError extends boolean = false>(options: Options<RemoveLoadBalancerBackendData, ThrowOnError>): RequestResult<RemoveLoadBalancerBackendResponses, RemoveLoadBalancerBackendErrors, ThrowOnError> => (options.client ?? client).delete<RemoveLoadBalancerBackendResponses, RemoveLoadBalancerBackendErrors, ThrowOnError>({
+export const sandboxExtend = <ThrowOnError extends boolean = false>(options: Options<SandboxExtendData, ThrowOnError>): RequestResult<SandboxExtendResponses, SandboxExtendErrors, ThrowOnError> => (options.client ?? client).post<SandboxExtendResponses, SandboxExtendErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/lb/{id}/backends/{backend_id}',
-    ...options
-});
-
-/**
- * Describe the current token.
- *
- * Returns the caller's identity, effective permissions and scopes, the MCP
- * tools their scopes unlock, and their plan's rate-limit and API-key ceilings.
- */
-export const getMe = <ThrowOnError extends boolean = false>(options?: Options<GetMeData, ThrowOnError>): RequestResult<GetMeResponses, GetMeErrors, ThrowOnError> => (options?.client ?? client).get<GetMeResponses, GetMeErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/me',
-    ...options
-});
-
-/**
- * Check the registry API version.
- *
- * Returns the OCI Distribution API version supported by the registry.
- */
-export const registryVersionCheck = <ThrowOnError extends boolean = false>(options?: Options<RegistryVersionCheckData, ThrowOnError>): RequestResult<RegistryVersionCheckResponses, RegistryVersionCheckErrors, ThrowOnError> => (options?.client ?? client).get<RegistryVersionCheckResponses, RegistryVersionCheckErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/',
-    ...options
-});
-
-/**
- * List the repository catalog.
- *
- * Returns the catalog of repositories in the registry.
- */
-export const getRegistryCatalog = <ThrowOnError extends boolean = false>(options?: Options<GetRegistryCatalogData, ThrowOnError>): RequestResult<GetRegistryCatalogResponses, GetRegistryCatalogErrors, ThrowOnError> => (options?.client ?? client).get<GetRegistryCatalogResponses, GetRegistryCatalogErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/_catalog',
-    ...options
-});
-
-/**
- * Start a blob upload.
- *
- * Begins an OCI blob upload session and returns the upload location.
- */
-export const startRegistryBlobUpload = <ThrowOnError extends boolean = false>(options: Options<StartRegistryBlobUploadData, ThrowOnError>): RequestResult<StartRegistryBlobUploadResponses, StartRegistryBlobUploadErrors, ThrowOnError> => (options.client ?? client).post<StartRegistryBlobUploadResponses, StartRegistryBlobUploadErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/blobs/uploads/',
-    ...options
-});
-
-/**
- * Get a blob.
- *
- * Downloads an OCI blob by digest.
- */
-export const getRegistryBlob = <ThrowOnError extends boolean = false>(options: Options<GetRegistryBlobData, ThrowOnError>): RequestResult<GetRegistryBlobResponses, GetRegistryBlobErrors, ThrowOnError> => (options.client ?? client).get<GetRegistryBlobResponses, GetRegistryBlobErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/blobs/{digest}',
-    ...options
-});
-
-/**
- * Check a blob exists.
- *
- * Returns headers indicating whether an OCI blob exists.
- */
-export const headRegistryBlob = <ThrowOnError extends boolean = false>(options: Options<HeadRegistryBlobData, ThrowOnError>): RequestResult<HeadRegistryBlobResponses, HeadRegistryBlobErrors, ThrowOnError> => (options.client ?? client).head<HeadRegistryBlobResponses, HeadRegistryBlobErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/blobs/{digest}',
-    ...options
-});
-
-/**
- * Delete a manifest.
- *
- * Removes an OCI image manifest by tag or digest.
- */
-export const deleteRegistryManifest = <ThrowOnError extends boolean = false>(options: Options<DeleteRegistryManifestData, ThrowOnError>): RequestResult<DeleteRegistryManifestResponses, DeleteRegistryManifestErrors, ThrowOnError> => (options.client ?? client).delete<DeleteRegistryManifestResponses, DeleteRegistryManifestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/manifests/{reference}',
-    ...options
-});
-
-/**
- * Get a manifest.
- *
- * Returns an OCI image manifest by tag or digest.
- */
-export const getRegistryManifest = <ThrowOnError extends boolean = false>(options: Options<GetRegistryManifestData, ThrowOnError>): RequestResult<GetRegistryManifestResponses, GetRegistryManifestErrors, ThrowOnError> => (options.client ?? client).get<GetRegistryManifestResponses, GetRegistryManifestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/manifests/{reference}',
-    ...options
-});
-
-/**
- * Check a manifest exists.
- *
- * Returns headers indicating whether an OCI manifest exists.
- */
-export const headRegistryManifest = <ThrowOnError extends boolean = false>(options: Options<HeadRegistryManifestData, ThrowOnError>): RequestResult<HeadRegistryManifestResponses, HeadRegistryManifestErrors, ThrowOnError> => (options.client ?? client).head<HeadRegistryManifestResponses, HeadRegistryManifestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/manifests/{reference}',
-    ...options
-});
-
-/**
- * Store a manifest.
- *
- * Uploads an OCI image manifest under a tag or digest.
- */
-export const putRegistryManifest = <ThrowOnError extends boolean = false>(options: Options<PutRegistryManifestData, ThrowOnError>): RequestResult<PutRegistryManifestResponses, PutRegistryManifestErrors, ThrowOnError> => (options.client ?? client).put<PutRegistryManifestResponses, PutRegistryManifestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/manifests/{reference}',
+    url: '/v1/sandboxes/{id}/extend',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -2258,35 +1354,11 @@ export const putRegistryManifest = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * List tags.
- *
- * Returns the tags available for a repository.
+ * Write files into a sandbox.
  */
-export const listRegistryTags = <ThrowOnError extends boolean = false>(options: Options<ListRegistryTagsData, ThrowOnError>): RequestResult<ListRegistryTagsResponses, ListRegistryTagsErrors, ThrowOnError> => (options.client ?? client).get<ListRegistryTagsResponses, ListRegistryTagsErrors, ThrowOnError>({
+export const sandboxWriteFiles = <ThrowOnError extends boolean = false>(options: Options<SandboxWriteFilesData, ThrowOnError>): RequestResult<SandboxWriteFilesResponses, SandboxWriteFilesErrors, ThrowOnError> => (options.client ?? client).post<SandboxWriteFilesResponses, SandboxWriteFilesErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/registry/v2/{project_id}/{repository}/tags/list',
-    ...options
-});
-
-/**
- * List Scalix Run services.
- *
- * Returns all Scalix Run services for the caller's project.
- */
-export const listServices = <ThrowOnError extends boolean = false>(options?: Options<ListServicesData, ThrowOnError>): RequestResult<ListServicesResponses, ListServicesErrors, ThrowOnError> => (options?.client ?? client).get<ListServicesResponses, ListServicesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services',
-    ...options
-});
-
-/**
- * Deploy a Scalix Run service.
- *
- * Deploys a Scalix Run service and returns the created service.
- */
-export const createService = <ThrowOnError extends boolean = false>(options: Options<CreateServiceData, ThrowOnError>): RequestResult<CreateServiceResponses, CreateServiceErrors, ThrowOnError> => (options.client ?? client).post<CreateServiceResponses, CreateServiceErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services',
+    url: '/v1/sandboxes/{id}/files',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -2295,313 +1367,23 @@ export const createService = <ThrowOnError extends boolean = false>(options: Opt
 });
 
 /**
- * Delete a Scalix Run service.
- *
- * Removes a Scalix Run service by id.
+ * Read a file from a sandbox. The guest path follows `/files/`.
  */
-export const deleteService = <ThrowOnError extends boolean = false>(options: Options<DeleteServiceData, ThrowOnError>): RequestResult<DeleteServiceResponses, DeleteServiceErrors, ThrowOnError> => (options.client ?? client).delete<DeleteServiceResponses, DeleteServiceErrors, ThrowOnError>({
+export const sandboxReadFile = <ThrowOnError extends boolean = false>(options: Options<SandboxReadFileData, ThrowOnError>): RequestResult<SandboxReadFileResponses, SandboxReadFileErrors, ThrowOnError> => (options.client ?? client).get<SandboxReadFileResponses, SandboxReadFileErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}',
+    url: '/v1/sandboxes/{id}/files/{path}',
     ...options
 });
 
 /**
- * Get a Scalix Run service.
+ * Snapshot a sandbox - not available.
  *
- * Returns a single Scalix Run service by id.
+ * Ephemeral sandboxes are disposable; state does not persist past stop.
+ * This endpoint returns 501 until snapshots ship (demand-gated).
  */
-export const getService = <ThrowOnError extends boolean = false>(options: Options<GetServiceData, ThrowOnError>): RequestResult<GetServiceResponses, GetServiceErrors, ThrowOnError> => (options.client ?? client).get<GetServiceResponses, GetServiceErrors, ThrowOnError>({
+export const sandboxSnapshot = <ThrowOnError extends boolean = false>(options: Options<SandboxSnapshotData, ThrowOnError>): RequestResult<unknown, SandboxSnapshotErrors, ThrowOnError> => (options.client ?? client).post<unknown, SandboxSnapshotErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}',
-    ...options
-});
-
-/**
- * Update a Scalix Run service.
- *
- * Updates a Scalix Run service (e.g. scaling) and returns the new state.
- */
-export const updateService = <ThrowOnError extends boolean = false>(options: Options<UpdateServiceData, ThrowOnError>): RequestResult<UpdateServiceResponses, UpdateServiceErrors, ThrowOnError> => (options.client ?? client).put<UpdateServiceResponses, UpdateServiceErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List service instances.
- *
- * Returns the running instances of a Scalix Run service.
- */
-export const listServiceInstances = <ThrowOnError extends boolean = false>(options: Options<ListServiceInstancesData, ThrowOnError>): RequestResult<ListServiceInstancesResponses, ListServiceInstancesErrors, ThrowOnError> => (options.client ?? client).get<ListServiceInstancesResponses, ListServiceInstancesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}/instances',
-    ...options
-});
-
-/**
- * Get service live instance state.
- *
- * Returns healthy/total instance counts and in-flight request totals for a
- * Scalix Run service. Request-level RED metrics (requests/sec, errors/sec,
- * latency percentiles) are served by
- * `GET /v1/metering/services/run-service/{id}/metrics`, whose response
- * carries `available:false` with a message when the deployment has no
- * metrics backend.
- */
-export const getServiceMetrics = <ThrowOnError extends boolean = false>(options: Options<GetServiceMetricsData, ThrowOnError>): RequestResult<GetServiceMetricsResponses, GetServiceMetricsErrors, ThrowOnError> => (options.client ?? client).get<GetServiceMetricsResponses, GetServiceMetricsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}/metrics',
-    ...options
-});
-
-/**
- * List service revisions.
- *
- * Returns the revision history of a Scalix Run service.
- */
-export const listServiceRevisions = <ThrowOnError extends boolean = false>(options: Options<ListServiceRevisionsData, ThrowOnError>): RequestResult<ListServiceRevisionsResponses, ListServiceRevisionsErrors, ThrowOnError> => (options.client ?? client).get<ListServiceRevisionsResponses, ListServiceRevisionsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}/revisions',
-    ...options
-});
-
-/**
- * Roll back a service.
- *
- * Rolls a Scalix Run service back to a previous revision.
- */
-export const rollbackService = <ThrowOnError extends boolean = false>(options: Options<RollbackServiceData, ThrowOnError>): RequestResult<RollbackServiceResponses, RollbackServiceErrors, ThrowOnError> => (options.client ?? client).post<RollbackServiceResponses, RollbackServiceErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/run/services/{id}/rollback',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Run a search.
- *
- * Runs a query against the curated Scalix Search index and returns ranked results.
- */
-export const searchIndex = <ThrowOnError extends boolean = false>(options?: Options<SearchIndexData, ThrowOnError>): RequestResult<SearchIndexResponses, SearchIndexErrors, ThrowOnError> => (options?.client ?? client).get<SearchIndexResponses, SearchIndexErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/search',
-    ...options
-});
-
-/**
- * Run a search ingest.
- *
- * Triggers an ingest run that crawls and indexes registered sources.
- */
-export const runSearchIngest = <ThrowOnError extends boolean = false>(options?: Options<RunSearchIngestData, ThrowOnError>): RequestResult<RunSearchIngestResponses, RunSearchIngestErrors, ThrowOnError> => (options?.client ?? client).post<RunSearchIngestResponses, RunSearchIngestErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/search/ingest/run',
-    ...options
-});
-
-/**
- * List search sources.
- *
- * Returns the curated sources registered in the search index.
- */
-export const listSearchSources = <ThrowOnError extends boolean = false>(options?: Options<ListSearchSourcesData, ThrowOnError>): RequestResult<ListSearchSourcesResponses, ListSearchSourcesErrors, ThrowOnError> => (options?.client ?? client).get<ListSearchSourcesResponses, ListSearchSourcesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/search/sources',
-    ...options
-});
-
-/**
- * Upsert a search source.
- *
- * Creates or updates a curated source in the search index.
- */
-export const upsertSearchSource = <ThrowOnError extends boolean = false>(options: Options<UpsertSearchSourceData, ThrowOnError>): RequestResult<UpsertSearchSourceResponses, UpsertSearchSourceErrors, ThrowOnError> => (options.client ?? client).post<UpsertSearchSourceResponses, UpsertSearchSourceErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/search/sources',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get search stats.
- *
- * Returns statistics about the search index.
- */
-export const getSearchStats = <ThrowOnError extends boolean = false>(options?: Options<GetSearchStatsData, ThrowOnError>): RequestResult<GetSearchStatsResponses, GetSearchStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetSearchStatsResponses, GetSearchStatsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/search/stats',
-    ...options
-});
-
-/**
- * Get Shield config.
- *
- * Returns the Shield configuration (default action, challenge settings) for the
- * caller's project.
- */
-export const getShieldConfig = <ThrowOnError extends boolean = false>(options?: Options<GetShieldConfigData, ThrowOnError>): RequestResult<GetShieldConfigResponses, GetShieldConfigErrors, ThrowOnError> => (options?.client ?? client).get<GetShieldConfigResponses, GetShieldConfigErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/config',
-    ...options
-});
-
-/**
- * Update Shield config.
- *
- * Replaces the Shield configuration for the caller's project. Requires the Pro
- * plan or higher.
- */
-export const updateShieldConfig = <ThrowOnError extends boolean = false>(options: Options<UpdateShieldConfigData, ThrowOnError>): RequestResult<UpdateShieldConfigResponses, UpdateShieldConfigErrors, ThrowOnError> => (options.client ?? client).put<UpdateShieldConfigResponses, UpdateShieldConfigErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/config',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List Shield crawlers.
- *
- * Returns the known AI crawlers with their per-project policy and traffic
- * stats, plus any custom user-defined crawler rules.
- */
-export const listShieldCrawlers = <ThrowOnError extends boolean = false>(options?: Options<ListShieldCrawlersData, ThrowOnError>): RequestResult<ListShieldCrawlersResponses, ListShieldCrawlersErrors, ThrowOnError> => (options?.client ?? client).get<ListShieldCrawlersResponses, ListShieldCrawlersErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/crawlers',
-    ...options
-});
-
-/**
- * Set a crawler's verification IP ranges.
- *
- * Sets the IP addresses or CIDR ranges used to verify a crawler's source IP.
- * Requires the Pro plan or higher.
- */
-export const setShieldCrawlerIpRanges = <ThrowOnError extends boolean = false>(options: Options<SetShieldCrawlerIpRangesData, ThrowOnError>): RequestResult<SetShieldCrawlerIpRangesResponses, SetShieldCrawlerIpRangesErrors, ThrowOnError> => (options.client ?? client).put<SetShieldCrawlerIpRangesResponses, SetShieldCrawlerIpRangesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/crawlers/{id}/ip-ranges',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Clear a crawler policy.
- *
- * Removes the access policy for a crawler, reverting it to the project default.
- * Policy controls require the Pro plan or higher.
- */
-export const clearShieldCrawlerPolicy = <ThrowOnError extends boolean = false>(options: Options<ClearShieldCrawlerPolicyData, ThrowOnError>): RequestResult<ClearShieldCrawlerPolicyResponses, ClearShieldCrawlerPolicyErrors, ThrowOnError> => (options.client ?? client).delete<ClearShieldCrawlerPolicyResponses, ClearShieldCrawlerPolicyErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/crawlers/{id}/policy',
-    ...options
-});
-
-/**
- * Set a crawler policy.
- *
- * Sets the access policy (allow / block / rate-limit) for a known crawler in
- * the caller's project. Policy controls require the Pro plan or higher.
- */
-export const setShieldCrawlerPolicy = <ThrowOnError extends boolean = false>(options: Options<SetShieldCrawlerPolicyData, ThrowOnError>): RequestResult<SetShieldCrawlerPolicyResponses, SetShieldCrawlerPolicyErrors, ThrowOnError> => (options.client ?? client).put<SetShieldCrawlerPolicyResponses, SetShieldCrawlerPolicyErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/crawlers/{id}/policy',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Create a custom Shield rule.
- *
- * Adds a customer-defined crawler rule matched by User-Agent substring, with
- * its own access policy. Requires the Pro plan or higher.
- */
-export const createShieldCustomRule = <ThrowOnError extends boolean = false>(options: Options<CreateShieldCustomRuleData, ThrowOnError>): RequestResult<CreateShieldCustomRuleResponses, CreateShieldCustomRuleErrors, ThrowOnError> => (options.client ?? client).post<CreateShieldCustomRuleResponses, CreateShieldCustomRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/custom',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete a custom Shield rule.
- *
- * Removes a custom crawler rule by id. Requires the Pro plan or higher.
- */
-export const deleteShieldCustomRule = <ThrowOnError extends boolean = false>(options: Options<DeleteShieldCustomRuleData, ThrowOnError>): RequestResult<DeleteShieldCustomRuleResponses, DeleteShieldCustomRuleErrors, ThrowOnError> => (options.client ?? client).delete<DeleteShieldCustomRuleResponses, DeleteShieldCustomRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/custom/{id}',
-    ...options
-});
-
-/**
- * Update a custom Shield rule.
- *
- * Updates the access policy of an existing custom crawler rule. Requires the
- * Pro plan or higher.
- */
-export const updateShieldCustomRule = <ThrowOnError extends boolean = false>(options: Options<UpdateShieldCustomRuleData, ThrowOnError>): RequestResult<UpdateShieldCustomRuleResponses, UpdateShieldCustomRuleErrors, ThrowOnError> => (options.client ?? client).put<UpdateShieldCustomRuleResponses, UpdateShieldCustomRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/custom/{id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List Shield events.
- *
- * Returns recent Shield crawler events for the project, paginated.
- */
-export const listShieldEvents = <ThrowOnError extends boolean = false>(options?: Options<ListShieldEventsData, ThrowOnError>): RequestResult<ListShieldEventsResponses, ListShieldEventsErrors, ThrowOnError> => (options?.client ?? client).get<ListShieldEventsResponses, ListShieldEventsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/events',
-    ...options
-});
-
-/**
- * Generate robots.txt.
- *
- * Returns a `robots.txt` file generated from the project's Shield crawler
- * policies.
- */
-export const getShieldRobotsTxt = <ThrowOnError extends boolean = false>(options?: Options<GetShieldRobotsTxtData, ThrowOnError>): RequestResult<GetShieldRobotsTxtResponses, GetShieldRobotsTxtErrors, ThrowOnError> => (options?.client ?? client).get<GetShieldRobotsTxtResponses, GetShieldRobotsTxtErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/robots-txt',
-    ...options
-});
-
-/**
- * Get Shield statistics.
- *
- * Returns aggregate request, block, and rate-limit counts broken down by
- * crawler for the caller's project.
- */
-export const getShieldStats = <ThrowOnError extends boolean = false>(options?: Options<GetShieldStatsData, ThrowOnError>): RequestResult<GetShieldStatsResponses, GetShieldStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetShieldStatsResponses, GetShieldStatsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/shield/stats',
+    url: '/v1/sandboxes/{id}/snapshot',
     ...options
 });
 
@@ -2661,17 +1443,6 @@ export const getObject = <ThrowOnError extends boolean = false>(options: Options
 });
 
 /**
- * Get object metadata.
- *
- * Returns an object's metadata headers without its body.
- */
-export const headObject = <ThrowOnError extends boolean = false>(options: Options<HeadObjectData, ThrowOnError>): RequestResult<HeadObjectResponses, HeadObjectErrors, ThrowOnError> => (options.client ?? client).head<HeadObjectResponses, HeadObjectErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/storage/buckets/{bucket}/objects/{key}',
-    ...options
-});
-
-/**
  * Upload an object.
  *
  * Stores raw bytes as an object in a bucket.
@@ -2714,233 +1485,20 @@ export const presignObject = <ThrowOnError extends boolean = false>(options: Opt
 });
 
 /**
- * List per-key usage for the org.
+ * List the org's API keys with their IAM-tracked metadata.
  *
- * Returns each of the organization's API keys with its request count for the
- * current billing month. Requires the `metering:read` scope.
+ * XW-63: this is METADATA-ONLY — it returns each of the organization's API keys
+ * with the authoritative metadata IAM holds (id, name, non-secret prefix,
+ * `last_used_at`). Per-key *request counts* are NOT tracked: metering is keyed
+ * by org/project (see docs/IDENTITY.md), not by individual key, so there is no
+ * honest per-key total to return. The previous OpenAPI summary claimed
+ * "per-API-key request counts for the current month" while the body carried no
+ * counts — the description is corrected to match what is actually served.
+ * Response fields are unchanged (published surface). Org/project usage totals
+ * live at `/v1/usage/{id}`. Requires the `metering:read` scope.
  */
 export const getKeysUsage = <ThrowOnError extends boolean = false>(options?: Options<GetKeysUsageData, ThrowOnError>): RequestResult<GetKeysUsageResponses, GetKeysUsageErrors, ThrowOnError> => (options?.client ?? client).get<GetKeysUsageResponses, GetKeysUsageErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/v1/usage/keys',
-    ...options
-});
-
-/**
- * Get usage for one API key.
- *
- * Returns the request count for a single API key this billing month. Requires
- * the `metering:read` scope; the key must belong to the caller's org.
- */
-export const getKeyUsage = <ThrowOnError extends boolean = false>(options: Options<GetKeyUsageData, ThrowOnError>): RequestResult<GetKeyUsageResponses, GetKeyUsageErrors, ThrowOnError> => (options.client ?? client).get<GetKeyUsageResponses, GetKeyUsageErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/usage/keys/{key_id}',
-    ...options
-});
-
-/**
- * Get the caller's budget.
- *
- * Returns current usage (AI tokens, storage, compute hours), the plan's
- * allowances, and the remaining headroom for each.
- */
-export const getUserBudget = <ThrowOnError extends boolean = false>(options?: Options<GetUserBudgetData, ThrowOnError>): RequestResult<GetUserBudgetResponses, GetUserBudgetErrors, ThrowOnError> => (options?.client ?? client).get<GetUserBudgetResponses, GetUserBudgetErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/user/budget',
-    ...options
-});
-
-/**
- * Get the caller's account profile.
- *
- * Returns the authenticated user's id, email, name, plan, and status. Fields
- * after `status` are present only when a stored user record exists.
- */
-export const getUserInfo = <ThrowOnError extends boolean = false>(options?: Options<GetUserInfoData, ThrowOnError>): RequestResult<GetUserInfoResponses, GetUserInfoErrors, ThrowOnError> => (options?.client ?? client).get<GetUserInfoResponses, GetUserInfoErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/user/info',
-    ...options
-});
-
-/**
- * Get the caller's usage stats.
- *
- * Returns a per-service usage breakdown (AI, storage, compute, bandwidth,
- * functions) for the current month.
- */
-export const getUserStats = <ThrowOnError extends boolean = false>(options?: Options<GetUserStatsData, ThrowOnError>): RequestResult<GetUserStatsResponses, GetUserStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetUserStatsResponses, GetUserStatsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/user/stats',
-    ...options
-});
-
-/**
- * List VPCs.
- *
- * Returns all VPCs belonging to the caller's project.
- */
-export const listVpcs = <ThrowOnError extends boolean = false>(options?: Options<ListVpcsData, ThrowOnError>): RequestResult<ListVpcsResponses, ListVpcsErrors, ThrowOnError> => (options?.client ?? client).get<ListVpcsResponses, ListVpcsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc',
-    ...options
-});
-
-/**
- * Create a VPC.
- *
- * Provisions a VPC for the caller's project. Currently returns 501 —
- * enforcement and durable storage are a planned capability.
- */
-export const createVpc = <ThrowOnError extends boolean = false>(options: Options<CreateVpcData, ThrowOnError>): RequestResult<CreateVpcResponses, CreateVpcErrors, ThrowOnError> => (options.client ?? client).post<CreateVpcResponses, CreateVpcErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete a VPC.
- *
- * Removes a VPC and its peers by id.
- */
-export const deleteVpc = <ThrowOnError extends boolean = false>(options: Options<DeleteVpcData, ThrowOnError>): RequestResult<DeleteVpcResponses, DeleteVpcErrors, ThrowOnError> => (options.client ?? client).delete<DeleteVpcResponses, DeleteVpcErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}',
-    ...options
-});
-
-/**
- * Get a VPC.
- *
- * Returns a single VPC by id.
- */
-export const getVpc = <ThrowOnError extends boolean = false>(options: Options<GetVpcData, ThrowOnError>): RequestResult<GetVpcResponses, GetVpcErrors, ThrowOnError> => (options.client ?? client).get<GetVpcResponses, GetVpcErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}',
-    ...options
-});
-
-/**
- * Get a VPC's config.
- *
- * Returns the rendered VPN client configuration file for the VPC.
- */
-export const getVpcConfig = <ThrowOnError extends boolean = false>(options: Options<GetVpcConfigData, ThrowOnError>): RequestResult<GetVpcConfigResponses, GetVpcConfigErrors, ThrowOnError> => (options.client ?? client).get<GetVpcConfigResponses, GetVpcConfigErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}/config',
-    ...options
-});
-
-/**
- * List a VPC's peers.
- *
- * Returns all peers registered in the VPC.
- */
-export const listVpcPeers = <ThrowOnError extends boolean = false>(options: Options<ListVpcPeersData, ThrowOnError>): RequestResult<ListVpcPeersResponses, ListVpcPeersErrors, ThrowOnError> => (options.client ?? client).get<ListVpcPeersResponses, ListVpcPeersErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}/peers',
-    ...options
-});
-
-/**
- * Add a peer to a VPC.
- *
- * Registers a peer in the VPC. Currently returns 501 — peer
- * enforcement and durable storage are a planned capability.
- */
-export const addVpcPeer = <ThrowOnError extends boolean = false>(options: Options<AddVpcPeerData, ThrowOnError>): RequestResult<AddVpcPeerResponses, AddVpcPeerErrors, ThrowOnError> => (options.client ?? client).post<AddVpcPeerResponses, AddVpcPeerErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}/peers',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Remove a peer from a VPC.
- *
- * Deletes a peer from the VPC by id.
- */
-export const removeVpcPeer = <ThrowOnError extends boolean = false>(options: Options<RemoveVpcPeerData, ThrowOnError>): RequestResult<RemoveVpcPeerResponses, RemoveVpcPeerErrors, ThrowOnError> => (options.client ?? client).delete<RemoveVpcPeerResponses, RemoveVpcPeerErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/vpc/{id}/peers/{peer_id}',
-    ...options
-});
-
-/**
- * List recent WAF events.
- *
- * Returns the most recent web application firewall events (up to 100).
- */
-export const listWafEvents = <ThrowOnError extends boolean = false>(options?: Options<ListWafEventsData, ThrowOnError>): RequestResult<ListWafEventsResponses, ListWafEventsErrors, ThrowOnError> => (options?.client ?? client).get<ListWafEventsResponses, ListWafEventsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/events',
-    ...options
-});
-
-/**
- * List WAF rules.
- *
- * Returns all configured web application firewall rules.
- */
-export const listWafRules = <ThrowOnError extends boolean = false>(options?: Options<ListWafRulesData, ThrowOnError>): RequestResult<ListWafRulesResponses, ListWafRulesErrors, ThrowOnError> => (options?.client ?? client).get<ListWafRulesResponses, ListWafRulesErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/rules',
-    ...options
-});
-
-/**
- * Create a WAF rule.
- *
- * Adds a new web application firewall rule and returns the created rule.
- */
-export const createWafRule = <ThrowOnError extends boolean = false>(options: Options<CreateWafRuleData, ThrowOnError>): RequestResult<CreateWafRuleResponses, CreateWafRuleErrors, ThrowOnError> => (options.client ?? client).post<CreateWafRuleResponses, CreateWafRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/rules',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete a WAF rule.
- *
- * Removes a web application firewall rule by id.
- */
-export const deleteWafRule = <ThrowOnError extends boolean = false>(options: Options<DeleteWafRuleData, ThrowOnError>): RequestResult<DeleteWafRuleResponses, DeleteWafRuleErrors, ThrowOnError> => (options.client ?? client).delete<DeleteWafRuleResponses, DeleteWafRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/rules/{id}',
-    ...options
-});
-
-/**
- * Update a WAF rule.
- *
- * Replaces the configuration of an existing web application firewall rule.
- */
-export const updateWafRule = <ThrowOnError extends boolean = false>(options: Options<UpdateWafRuleData, ThrowOnError>): RequestResult<UpdateWafRuleResponses, UpdateWafRuleErrors, ThrowOnError> => (options.client ?? client).put<UpdateWafRuleResponses, UpdateWafRuleErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/rules/{id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Get WAF statistics.
- *
- * Returns combined web application firewall and DDoS-detector counters.
- */
-export const getWafStats = <ThrowOnError extends boolean = false>(options?: Options<GetWafStatsData, ThrowOnError>): RequestResult<GetWafStatsResponses, GetWafStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetWafStatsResponses, GetWafStatsErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/v1/waf/stats',
     ...options
 });

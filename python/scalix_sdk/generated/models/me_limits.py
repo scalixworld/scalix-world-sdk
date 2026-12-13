@@ -17,11 +17,16 @@ class MeLimits:
         plan (str):
         rate_limit_rps (int):
         api_keys_max (int):
+        connected_apps_max (int): OAuth-granted connected apps (ChatGPT, Claude, an IDE …). A separate pool
+            from `api_keys_max` — see `plan_limits::connected_apps_for_plan`. Reported
+            so the console reads the limit from the server that enforces it, rather
+            than from a client-side constant that can drift out of step.
     """
 
     plan: str
     rate_limit_rps: int
     api_keys_max: int
+    connected_apps_max: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +36,8 @@ class MeLimits:
 
         api_keys_max = self.api_keys_max
 
+        connected_apps_max = self.connected_apps_max
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -38,6 +45,7 @@ class MeLimits:
                 "plan": plan,
                 "rate_limit_rps": rate_limit_rps,
                 "api_keys_max": api_keys_max,
+                "connected_apps_max": connected_apps_max,
             }
         )
 
@@ -52,10 +60,13 @@ class MeLimits:
 
         api_keys_max = d.pop("api_keys_max")
 
+        connected_apps_max = d.pop("connected_apps_max")
+
         me_limits = cls(
             plan=plan,
             rate_limit_rps=rate_limit_rps,
             api_keys_max=api_keys_max,
+            connected_apps_max=connected_apps_max,
         )
 
         me_limits.additional_properties = d

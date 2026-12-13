@@ -17,18 +17,20 @@ T = TypeVar("T", bound="VectorSearchRequest")
 
 @_attrs_define
 class VectorSearchRequest:
-    """A nearest-neighbour vector search.
+    """A nearest-neighbour vector search. Mirrors `vector::VectorSearchRequest`
+    (unknown fields rejected).
 
-    Attributes:
-        collection (str):
-        query_vector (list[float]): The query embedding.
-        top_k (int | None | Unset): Number of nearest neighbours to return.
-        filter_ (None | Unset | VectorSearchRequestFilterType0): Optional metadata filter.
+        Attributes:
+            collection (str):
+            query_vector (list[float]): The query embedding — length must equal the collection's dimensions.
+            top_k (int): Number of nearest neighbours to return. REQUIRED — there is no server
+                default (the contract previously marked it optional; omitting it 422s). Example: 10.
+            filter_ (None | Unset | VectorSearchRequestFilterType0): Optional metadata filter.
     """
 
     collection: str
     query_vector: list[float]
-    top_k: int | None | Unset = UNSET
+    top_k: int
     filter_: None | Unset | VectorSearchRequestFilterType0 = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -39,11 +41,7 @@ class VectorSearchRequest:
 
         query_vector = self.query_vector
 
-        top_k: int | None | Unset
-        if isinstance(self.top_k, Unset):
-            top_k = UNSET
-        else:
-            top_k = self.top_k
+        top_k = self.top_k
 
         filter_: dict[str, Any] | None | Unset
         if isinstance(self.filter_, Unset):
@@ -59,10 +57,9 @@ class VectorSearchRequest:
             {
                 "collection": collection,
                 "query_vector": query_vector,
+                "top_k": top_k,
             }
         )
-        if top_k is not UNSET:
-            field_dict["top_k"] = top_k
         if filter_ is not UNSET:
             field_dict["filter"] = filter_
 
@@ -77,14 +74,7 @@ class VectorSearchRequest:
 
         query_vector = cast("list[float]", d.pop("query_vector"))
 
-        def _parse_top_k(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast("int | None | Unset", data)
-
-        top_k = _parse_top_k(d.pop("top_k", UNSET))
+        top_k = d.pop("top_k")
 
         def _parse_filter_(data: object) -> None | Unset | VectorSearchRequestFilterType0:
             if data is None:

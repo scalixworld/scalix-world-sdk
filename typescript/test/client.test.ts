@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createScalixClient } from '../src/scalix/client.js';
 import { VERSION } from '../src/version.js';
-import { executeSql, getMe, putObject } from '../src/generated/index.js';
+import { createDatabase, listDatabases, putObject } from '../src/generated/index.js';
 
 const noSleep = async () => {};
 
@@ -45,7 +45,7 @@ describe('createScalixClient end-to-end wiring', () => {
     const seen: Request[] = [];
     const fakeFetch = vi.fn<typeof fetch>(async (input) => {
       seen.push(input as Request);
-      return json(200, { rows: [] });
+      return json(200, { id: 'db_1' });
     });
 
     const client = createScalixClient({
@@ -54,7 +54,7 @@ describe('createScalixClient end-to-end wiring', () => {
       sleep: noSleep,
     });
 
-    await executeSql({ client, body: { query: 'SELECT 1' } });
+    await createDatabase({ client, body: { name: 'test-db' } });
 
     expect(seen).toHaveLength(1);
     const req = seen[0];
@@ -74,7 +74,7 @@ describe('createScalixClient end-to-end wiring', () => {
       })
       .mockImplementationOnce(async (input) => {
         keys.push((input as Request).headers.get('idempotency-key'));
-        return json(200, { rows: [] });
+        return json(200, { id: 'db_1' });
       });
 
     const client = createScalixClient({
@@ -83,7 +83,7 @@ describe('createScalixClient end-to-end wiring', () => {
       sleep: noSleep,
     });
 
-    await executeSql({ client, body: { query: 'SELECT 1' } });
+    await createDatabase({ client, body: { name: 'test-db' } });
 
     expect(fakeFetch).toHaveBeenCalledTimes(2);
     expect(keys).toHaveLength(2);
@@ -95,7 +95,7 @@ describe('createScalixClient end-to-end wiring', () => {
     let seen: Request | undefined;
     const fakeFetch = vi.fn<typeof fetch>(async (input) => {
       seen = input as Request;
-      return json(200, { user_id: 'u_1' });
+      return json(200, { databases: [] });
     });
 
     const client = createScalixClient({
@@ -104,7 +104,7 @@ describe('createScalixClient end-to-end wiring', () => {
       sleep: noSleep,
     });
 
-    await getMe({ client });
+    await listDatabases({ client });
 
     expect(seen?.method).toBe('GET');
     expect(seen?.headers.get('idempotency-key')).toBeNull();

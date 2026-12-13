@@ -16,9 +16,9 @@ import pytest
 
 from scalix_sdk import AuthenticationError, create_client
 from scalix_sdk._transport import USER_AGENT
-from scalix_sdk.generated.api.database import execute_sql
+from scalix_sdk.generated.api.database import create_database
 from scalix_sdk.generated.api.storage import put_object
-from scalix_sdk.generated.models import SqlRequest
+from scalix_sdk.generated.models import CreateDatabaseRequest
 from scalix_sdk.generated.types import File
 
 
@@ -64,16 +64,14 @@ def test_factory_raise_on_error_can_be_disabled():
 
 
 def test_generated_operation_retries_and_carries_headers():
-    """A real generated op (execute_sql) benefits from retry + auth + idempotency."""
+    """A real generated op (create_database) benefits from retry + auth + idempotency."""
     calls: list[httpx.Request] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         calls.append(request)
         if len(calls) == 1:
             return httpx.Response(429)
-        return httpx.Response(
-            200, json={"columns": [], "rows": {}, "row_count": 0, "duration_ms": 1}
-        )
+        return httpx.Response(200, json={})
 
     # base_delay tiny so the one retry doesn't add measurable wall time.
     from scalix_sdk._transport import RetryTransport
@@ -90,7 +88,7 @@ def test_generated_operation_retries_and_carries_headers():
         )
     )
 
-    execute_sql.sync_detailed(client=client, body=SqlRequest(query="SELECT 1"))
+    create_database.sync_detailed(client=client, body=CreateDatabaseRequest(name="test-db"))
 
     assert len(calls) == 2  # retried the 429
     assert calls[1].headers.get("authorization") == "Bearer scalix_sk_test"

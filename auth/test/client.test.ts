@@ -92,6 +92,35 @@ describe('ScalixAuthClient request wiring', () => {
     expect(url).toBe('https://provider/oauth?x=1');
   });
 
+  it('signInWithOidc prefixes the provider slug with oidc:', async () => {
+    const { calls } = mockFetch(200, { url: 'https://idp/authorize?x=1' });
+    const auth = newClient();
+    const { url } = await auth.signInWithOidc('acme', 'https://myapp/cb');
+
+    expect(calls[0].url).toBe('https://api.scalix.world/v1/auth/oauth/authorize');
+    expect(JSON.parse(calls[0].init.body as string)).toEqual({
+      provider: 'oidc:acme',
+      redirect_url: 'https://myapp/cb',
+    });
+    expect(url).toBe('https://idp/authorize?x=1');
+  });
+
+  it('completeOAuthSignIn posts the code to /v1/auth/oauth/callback and stores the session', async () => {
+    const { calls } = mockFetch(200, { user: USER, session: SESSION });
+    const auth = newClient();
+    const res = await auth.completeOAuthSignIn('oidc:acme', 'code_1', 'https://myapp/cb', 'csrf-state');
+
+    expect(calls[0].url).toBe('https://api.scalix.world/v1/auth/oauth/callback');
+    expect(JSON.parse(calls[0].init.body as string)).toEqual({
+      provider: 'oidc:acme',
+      code: 'code_1',
+      redirect_url: 'https://myapp/cb',
+      state: 'csrf-state',
+    });
+    expect(auth.getSession()?.access_token).toBe('at_123');
+    expect(res.user.id).toBe('u_1');
+  });
+
   it('refreshSession posts the refresh_token to /v1/auth/refresh', async () => {
     mockFetch(200, { user: USER, session: SESSION });
     const auth = newClient();

@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-# Regenerate the Python client FROM the committed spec at ../openapi.json.
+# Regenerate the Python client FROM the SDK lane spec at ../sdk-surface.json.
+# (The curated embed surface emitted by scripts/surface-segregation.py — NOT the
+# full gateway spec, which also contains console-tier /api/v1 and /v1 ops that
+# must never enter the SDK.)
 #
 # Output lands in scalix_sdk/generated/ and IS the package's public API since the
 # cutover: scalix_sdk/__init__.py is a thin re-export of the generated
 # Client/AuthenticatedClient. Generator: openapi-python-client (run via uvx, no Java).
 #
 # Usage:  cd sdk/python && ./scripts/generate.sh
+#         (regenerate the lane first when the API changes:
+#          python3 scripts/surface-segregation.py — repo root)
 #
 # Verify after generating:
 #   python3 -c "import ast,glob; [ast.parse(open(f,encoding='utf-8').read()) for f in glob.glob('scalix_sdk/generated/**/*.py', recursive=True)]"
@@ -28,7 +33,7 @@ cd "$(dirname "$0")/.."
 # truth), so pyproject.toml + _version.py never drift from the spec + TS SDK.
 python3 scripts/sync_version.py
 
-SPEC="../openapi.json"
+SPEC="../sdk-surface.json"
 NORMALIZED="$(mktemp -t scalix-openapi-XXXXXX.json)"
 trap 'rm -f "$NORMALIZED"' EXIT
 

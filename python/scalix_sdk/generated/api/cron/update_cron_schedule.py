@@ -6,15 +6,15 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.cron_schedule_update_request import CronScheduleUpdateRequest
 from ...models.error_response import ErrorResponse
-from ...models.update_cron_schedule_body import UpdateCronScheduleBody
 from ...types import Response
 
 
 def _get_kwargs(
     id: str,
     *,
-    body: UpdateCronScheduleBody,
+    body: CronScheduleUpdateRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -71,7 +71,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: UpdateCronScheduleBody,
+    body: CronScheduleUpdateRequest,
 ) -> Response[Any | ErrorResponse]:
     """Update a cron schedule.
 
@@ -79,7 +79,9 @@ def sync_detailed(
 
     Args:
         id (str):
-        body (UpdateCronScheduleBody):
+        body (CronScheduleUpdateRequest): Update a scheduled job. The action pair is immutable —
+            delete and recreate
+            to change what runs. Mirrors `cron::api::UpdateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,7 +107,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: UpdateCronScheduleBody,
+    body: CronScheduleUpdateRequest,
 ) -> Any | ErrorResponse | None:
     """Update a cron schedule.
 
@@ -113,7 +115,9 @@ def sync(
 
     Args:
         id (str):
-        body (UpdateCronScheduleBody):
+        body (CronScheduleUpdateRequest): Update a scheduled job. The action pair is immutable —
+            delete and recreate
+            to change what runs. Mirrors `cron::api::UpdateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,7 +138,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: UpdateCronScheduleBody,
+    body: CronScheduleUpdateRequest,
 ) -> Response[Any | ErrorResponse]:
     """Update a cron schedule.
 
@@ -142,7 +146,9 @@ async def asyncio_detailed(
 
     Args:
         id (str):
-        body (UpdateCronScheduleBody):
+        body (CronScheduleUpdateRequest): Update a scheduled job. The action pair is immutable —
+            delete and recreate
+            to change what runs. Mirrors `cron::api::UpdateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,7 +172,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: UpdateCronScheduleBody,
+    body: CronScheduleUpdateRequest,
 ) -> Any | ErrorResponse | None:
     """Update a cron schedule.
 
@@ -174,7 +180,9 @@ async def asyncio(
 
     Args:
         id (str):
-        body (UpdateCronScheduleBody):
+        body (CronScheduleUpdateRequest): Update a scheduled job. The action pair is immutable —
+            delete and recreate
+            to change what runs. Mirrors `cron::api::UpdateScheduleRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

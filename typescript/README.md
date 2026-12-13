@@ -72,9 +72,22 @@ const fns = await listFunctions({ client });
 The package ships **dual ESM + CommonJS** builds, so both `import` and `require`
 consumers are supported.
 
-## Source & Contributions
+## Development
 
-Generated from the live [OpenAPI 3.1 spec](https://api.scalix.world/openapi.json). Bug reports, typing fixes, and pull requests are welcome via [`scalixworld/scalix-world-sdk`](https://github.com/scalixworld/scalix-world-sdk).
+Published SDK builds continue to support Node.js 18 and later. Contributors who
+install the development dependencies must use Node.js 20 or later: the current
+ESLint/`minimatch` toolchain requires Node.js 20+ for installs, builds and tests.
+
+## Regenerating
+
+After the API (OpenAPI spec) changes:
+
+```bash
+npm run generate:ts   # @hey-api/openapi-ts + tsc typecheck
+```
+
+CI's `SDK/CLI codegen drift-guard` enforces that the committed client matches
+`sdk/openapi.json`.
 
 ## License
 

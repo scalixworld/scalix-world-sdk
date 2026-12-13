@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.create_event_subscription_body import CreateEventSubscriptionBody
+from ...models.create_event_subscription_request import CreateEventSubscriptionRequest
 from ...models.error_response import ErrorResponse
 from ...types import Response
 
@@ -14,7 +14,7 @@ from ...types import Response
 def _get_kwargs(
     id: str,
     *,
-    body: CreateEventSubscriptionBody,
+    body: CreateEventSubscriptionRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -71,7 +71,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: CreateEventSubscriptionBody,
+    body: CreateEventSubscriptionRequest,
 ) -> Response[Any | ErrorResponse]:
     """Create a subscription.
 
@@ -79,7 +79,10 @@ def sync_detailed(
 
     Args:
         id (str):
-        body (CreateEventSubscriptionBody):
+        body (CreateEventSubscriptionRequest): Create a subscription. `config` is REQUIRED and its
+            shape depends on
+            `sub_type` (the contract previously said bare `object`). Mirrors
+            `eventbus::api::CreateSubscriptionRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,7 +108,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: CreateEventSubscriptionBody,
+    body: CreateEventSubscriptionRequest,
 ) -> Any | ErrorResponse | None:
     """Create a subscription.
 
@@ -113,7 +116,10 @@ def sync(
 
     Args:
         id (str):
-        body (CreateEventSubscriptionBody):
+        body (CreateEventSubscriptionRequest): Create a subscription. `config` is REQUIRED and its
+            shape depends on
+            `sub_type` (the contract previously said bare `object`). Mirrors
+            `eventbus::api::CreateSubscriptionRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,7 +140,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: CreateEventSubscriptionBody,
+    body: CreateEventSubscriptionRequest,
 ) -> Response[Any | ErrorResponse]:
     """Create a subscription.
 
@@ -142,7 +148,10 @@ async def asyncio_detailed(
 
     Args:
         id (str):
-        body (CreateEventSubscriptionBody):
+        body (CreateEventSubscriptionRequest): Create a subscription. `config` is REQUIRED and its
+            shape depends on
+            `sub_type` (the contract previously said bare `object`). Mirrors
+            `eventbus::api::CreateSubscriptionRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,7 +175,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient,
-    body: CreateEventSubscriptionBody,
+    body: CreateEventSubscriptionRequest,
 ) -> Any | ErrorResponse | None:
     """Create a subscription.
 
@@ -174,7 +183,10 @@ async def asyncio(
 
     Args:
         id (str):
-        body (CreateEventSubscriptionBody):
+        body (CreateEventSubscriptionRequest): Create a subscription. `config` is REQUIRED and its
+            shape depends on
+            `sub_type` (the contract previously said bare `object`). Mirrors
+            `eventbus::api::CreateSubscriptionRequest`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.vector_entry import VectorEntry
+    from ..models.vector_batch_entry import VectorBatchEntry
 
 
 T = TypeVar("T", bound="VectorUpsertRequest")
@@ -15,15 +15,16 @@ T = TypeVar("T", bound="VectorUpsertRequest")
 
 @_attrs_define
 class VectorUpsertRequest:
-    """Upsert a batch of vectors into a collection.
+    """Batch upsert body — `POST /vectors/batch/upsert` ONLY (one multi-row
+    write; returns the upserted count with 201).
 
-    Attributes:
-        collection (str):
-        entries (list[VectorEntry]):
+        Attributes:
+            collection (str):
+            entries (list[VectorBatchEntry]):
     """
 
     collection: str
-    entries: list[VectorEntry]
+    entries: list[VectorBatchEntry]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,7 +48,7 @@ class VectorUpsertRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vector_entry import VectorEntry
+        from ..models.vector_batch_entry import VectorBatchEntry
 
         d = dict(src_dict)
         collection = d.pop("collection")
@@ -55,7 +56,7 @@ class VectorUpsertRequest:
         entries = []
         _entries = d.pop("entries")
         for entries_item_data in _entries:
-            entries_item = VectorEntry.from_dict(entries_item_data)
+            entries_item = VectorBatchEntry.from_dict(entries_item_data)
 
             entries.append(entries_item)
 

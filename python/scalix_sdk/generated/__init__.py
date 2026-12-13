@@ -1,4 +1,4 @@
-"""A client library for accessing Scalix Cloud API"""
+"""A client library for accessing Scalix Cloud API — SDK surface"""
 
 from .client import AuthenticatedClient, Client
 

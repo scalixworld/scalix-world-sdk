@@ -1,6 +1,6 @@
 {
   "name": "@scalix-world/auth",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Scalix Auth client SDK \u2014 session management, React hooks, token refresh",
   "type": "module",
   "main": "dist/index.js",
@@ -33,8 +33,8 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "react": "^19.0.0",
-    "typescript": "~5.6.0",
-    "vitest": "^4.1.9"
+    "typescript": "~7.0.2",
+    "vitest": "^5.0.0"
   },
   "files": [
     "dist",
@@ -47,7 +47,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/scalixworld/scalix-cloud",
-    "directory": "sdk/auth-ts"
+    "url": "git+https://github.com/scalixworld/scalix-world-sdk.git",
+    "directory": "auth"
+  },
+  "homepage": "https://docs.scalix.world/auth",
+  "bugs": {
+    "url": "https://github.com/scalixworld/scalix-world-sdk/issues"
   }
 }

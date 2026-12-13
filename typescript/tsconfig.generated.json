@@ -1,0 +1,14 @@
+{
+  "//": "Isolated type-check config for the AUTO-GENERATED client in src/generated/.",
+  "//2": "The generated fetch client references DOM lib types (BodyInit etc.), so we add",
+  "//3": "the DOM lib here. The generated code is NOT yet part of the published build",
+  "//4": "(see tsconfig.json which excludes src/generated). Run: npx tsc --noEmit -p tsconfig.generated.json",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["src/generated/**/*.ts"],
+  "exclude": ["node_modules", "dist", "tests"]
+}

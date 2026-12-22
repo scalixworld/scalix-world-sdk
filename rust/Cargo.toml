@@ -1,0 +1,24 @@
+[package]
+name = "scalix-sdk"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Official Rust SDK for Scalix Cloud — ScalixNova Postgres, Scalix Run containers, Scalix Build, AI inference, Functions, KV, Object Storage, and Domains."
+license = "MIT"
+repository = "https://github.com/scalixworld/scalix-world-sdk"
+homepage = "https://scalix.world"
+documentation = "https://docs.scalix.world/sdks"
+readme = "README.md"
+keywords = ["scalix", "cloud", "postgres", "ai", "sdk"]
+categories = ["api-bindings", "web-programming::http-client", "asynchronous"]
+
+[workspace]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }

@@ -43,3 +43,14 @@ This repository is the public MIT source mirror for the official Scalix Cloud cl
 ## License
 
 MIT — © 2026 Scalix World Pvt Ltd. See [LICENSE](./LICENSE).
+
+## Rust (`rust/`)
+
+Official async Rust crate (`scalix-sdk`) built on `reqwest` (`rustls-tls`) and `serde`.
+
+```toml
+[dependencies]
+scalix-sdk = "0.1"
+```
+
+See [`rust/README.md`](./rust/README.md) for usage examples.

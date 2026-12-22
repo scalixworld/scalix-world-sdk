@@ -50,11 +50,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 - `client.me()` — capability discovery (`GET /v1/me`)
 - `client.db()` — ScalixNova SQL queries and database lifecycle (`/api/v1/sql`, `/v1/databases`)
 - `client.ai()` — Chat completions, embeddings, and model catalog (`/v1/ai/*`)
-- `client.run()` — Container deploys, listing, rollbacks, and deletes (`/v1/services`)
+- `client.run()` — Container deploys, listing, revisions, rollbacks, and deletes (`/v1/run/services`)
 - `client.build()` — Container image builds from Git, status, logs, and cancel (`/v1/build`)
+- `client.integrations()` — Automated Git-triggered CI/CD webhooks & GitHub App repos (`/v1/integrations`)
 - `client.functions()` — Serverless Node/Python functions (`/v1/functions`)
+- `client.computers()` — Persistent Linux machines (`start`, `stop`, `exec`, `/v1/computers`)
+- `client.sandboxes()` — Isolated microVM sandboxes (`/v1/sandboxes`)
 - `client.kv()` — Key-value store with TTLs (`/v1/kv/*`)
 - `client.storage()` — Object storage buckets and presigned URLs (`/v1/storage/*`)
+- `client.events()` — Event topics and pub/sub (`/v1/events/*`)
+- `client.cron()` — Scheduled cron jobs (`/v1/cron/schedules`)
 - `client.domains()` — Custom domains and automatic TLS (`/v1/domains`)
 
 ## Links

@@ -115,7 +115,19 @@ async fn db_query_and_kv_and_run_and_build_paths() {
         .await
         .unwrap();
     assert_eq!(svc["id"], "svc_1");
-    assert!(handle.await.unwrap().starts_with("POST /v1/services HTTP/1.1"));
+    assert!(handle.await.unwrap().starts_with("POST /v1/run/services HTTP/1.1"));
+
+    let (base, handle) = spawn_mock_server("200 OK", r#"{"integrations":[]}"#).await;
+    let client = ScalixClient::with_config(ClientConfig::new("scalix_at_test").with_base_url(base))
+        .unwrap();
+    client.integrations().list().await.unwrap();
+    assert!(handle.await.unwrap().starts_with("GET /v1/integrations HTTP/1.1"));
+
+    let (base, handle) = spawn_mock_server("200 OK", r#"{"computers":[]}"#).await;
+    let client = ScalixClient::with_config(ClientConfig::new("scalix_at_test").with_base_url(base))
+        .unwrap();
+    client.computers().list().await.unwrap();
+    assert!(handle.await.unwrap().starts_with("GET /v1/computers HTTP/1.1"));
 }
 
 #[tokio::test]

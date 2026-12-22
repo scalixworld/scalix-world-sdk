@@ -38,10 +38,15 @@ pub use error::{Result, ScalixError};
 pub use services::{
     ai::{AiClient, ChatCompletionRequest, ChatCompletionResponse, ChatMessage, EmbeddingRequest},
     build::{BuildClient, CreateBuildRequest},
+    computers::ComputersClient,
+    cron::CronClient,
     db::{CreateDatabaseRequest, DbClient},
     domains::DomainsClient,
+    events::EventsClient,
     functions::FunctionsClient,
+    integrations::{CreateIntegrationRequest, IntegrationsClient},
     kv::KvClient,
     run::{DeployServiceRequest, RunClient},
+    sandboxes::SandboxesClient,
     storage::StorageClient,
 };

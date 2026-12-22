@@ -1,8 +1,13 @@
 pub mod ai;
 pub mod build;
+pub mod computers;
+pub mod cron;
 pub mod db;
 pub mod domains;
+pub mod events;
 pub mod functions;
+pub mod integrations;
 pub mod kv;
 pub mod run;
+pub mod sandboxes;
 pub mod storage;

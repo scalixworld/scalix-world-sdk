@@ -31,31 +31,45 @@ impl<'a> RunClient<'a> {
         Self { client }
     }
 
-    /// List deployed Run services (`GET /v1/services`).
+    /// List deployed Run services (`GET /v1/run/services`).
     pub async fn list(&self) -> Result<Value> {
-        self.client.get("/v1/services").await
+        self.client.get("/v1/run/services").await
     }
 
-    /// Deploy or update a Run service (`POST /v1/services`).
+    /// Deploy or update a Run service (`POST /v1/run/services`).
     pub async fn deploy(&self, req: &DeployServiceRequest) -> Result<Value> {
-        self.client.post("/v1/services", req).await
+        self.client.post("/v1/run/services", req).await
     }
 
-    /// Roll back a Run service to a previous revision (`POST /v1/services/{id}/rollback`).
+    /// Fetch a Run service by ID (`GET /v1/run/services/{id}`).
+    pub async fn get(&self, service_id: &str) -> Result<Value> {
+        self.client
+            .get(&format!("/v1/run/services/{service_id}"))
+            .await
+    }
+
+    /// List revisions for a Run service (`GET /v1/run/services/{id}/revisions`).
+    pub async fn revisions(&self, service_id: &str) -> Result<Value> {
+        self.client
+            .get(&format!("/v1/run/services/{service_id}/revisions"))
+            .await
+    }
+
+    /// Roll back a Run service to a previous revision (`POST /v1/run/services/{id}/rollback`).
     pub async fn rollback(&self, service_id: &str, revision: Option<u32>) -> Result<Value> {
         let body = match revision {
             Some(rev) => json!({ "revision": rev }),
             None => json!({}),
         };
         self.client
-            .post(&format!("/v1/services/{service_id}/rollback"), &body)
+            .post(&format!("/v1/run/services/{service_id}/rollback"), &body)
             .await
     }
 
-    /// Delete a Run service (`DELETE /v1/services/{id}`).
+    /// Delete a Run service (`DELETE /v1/run/services/{id}`).
     pub async fn delete(&self, service_id: &str) -> Result<Value> {
         self.client
-            .delete(&format!("/v1/services/{service_id}"))
+            .delete(&format!("/v1/run/services/{service_id}"))
             .await
     }
 }

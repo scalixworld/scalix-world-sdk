@@ -6,8 +6,10 @@ use serde_json::Value;
 
 use crate::error::{Result, ScalixError};
 use crate::services::{
-    ai::AiClient, build::BuildClient, db::DbClient, domains::DomainsClient,
-    functions::FunctionsClient, kv::KvClient, run::RunClient, storage::StorageClient,
+    ai::AiClient, build::BuildClient, computers::ComputersClient, cron::CronClient, db::DbClient,
+    domains::DomainsClient, events::EventsClient, functions::FunctionsClient,
+    integrations::IntegrationsClient, kv::KvClient, run::RunClient, sandboxes::SandboxesClient,
+    storage::StorageClient,
 };
 
 pub const DEFAULT_BASE_URL: &str = "https://api.scalix.world";
@@ -127,6 +129,26 @@ impl ScalixClient {
 
     pub fn domains(&self) -> DomainsClient<'_> {
         DomainsClient::new(self)
+    }
+
+    pub fn integrations(&self) -> IntegrationsClient<'_> {
+        IntegrationsClient::new(self)
+    }
+
+    pub fn computers(&self) -> ComputersClient<'_> {
+        ComputersClient::new(self)
+    }
+
+    pub fn sandboxes(&self) -> SandboxesClient<'_> {
+        SandboxesClient::new(self)
+    }
+
+    pub fn events(&self) -> EventsClient<'_> {
+        EventsClient::new(self)
+    }
+
+    pub fn cron(&self) -> CronClient<'_> {
+        CronClient::new(self)
     }
 
     pub(crate) async fn get<T: DeserializeOwned>(&self, path: &str) -> Result<T> {
